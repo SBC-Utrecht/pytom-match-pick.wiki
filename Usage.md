@@ -9,6 +9,6 @@ Features in a tomogram that resemble a structural 'template' can be localized in
 Using template matching in this software consists of the following steps:
 
 1. Creating a template and mask
-2. Running template matching on a tomogram
-3. Extracting particles based on statistics
-4. Merging the dataset for export to other software
+2. Matching the template in a tomogram
+3. Extracting particles through curve fitting
+4. Merging annotations for export to other software
