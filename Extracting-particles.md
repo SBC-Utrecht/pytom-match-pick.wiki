@@ -29,4 +29,27 @@ This page contains usage information for `pytom_extract_candidates.py` and `pyto
 
 ### Usage
 
+```
+pytom_estimate_roc.py [-h] -j JOB_FILE -n NUMBER_OF_PARTICLES -r RADIUS_PX [--bins BINS] [--gaussian-peak GAUSSIAN_PEAK] [--force-peak] [--crop-plot] [--show-plot] [--log LOG]
+```
+
 ### Parameters
+
+* ` -h, --help`
+  > show this help message and exit
+* `-j JOB_FILE, --job-file JOB_FILE`
+  > JSON file that contain all data on the template matching job, written out by pytom_match_template.py in the destination path.
+* ` -n NUMBER_OF_PARTICLES, --number-of-particles NUMBER_OF_PARTICLES`
+  > The number of particles to extract and estimate the ROC on, recommended is to multiply the expected number of particles by 3.
+* ` -r RADIUS_PX, --radius-px RADIUS_PX`
+  > Particle radius in pixels in the tomogram. It is used during extraction to remove areas around peaks preventing double extraction.
+* ` --bins BINS`
+  > Number of bins for the histogram to fit Gaussians on.
+* ` --gaussian-peak GAUSSIAN_PEAK`
+  > Expected index of the histogram peak of the Gaussian fitted to the particle population.
+* ` --force-peak`
+  > Force the particle peak to the provided peak index.
+* ` --crop-plot`
+  > Flag to crop the plot relative to the height of the particle population.
+* ` --show-plot`
+  > Flag to use a pop-up window for the plot instead of writing it to the location of the job file.
