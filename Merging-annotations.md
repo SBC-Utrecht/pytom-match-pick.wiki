@@ -9,7 +9,11 @@ After running template matching and candidate extraction on multiple tomograms, 
 `pytom_merge_stars.py` merges multiple starfiles into a single starfile. Basic usage of the script is:
 
 ```
-pytom_merge_star.py [-h] [-i INPUT_DIR] [-o OUTPUT_FILE] [--log LOG]
+pytom_merge_star.py 
+  [-h] 
+  [-i INPUT_DIR] 
+  [-o OUTPUT_FILE] 
+  [--log LOG]
 ```
 
 Without providing any parameters the script will try to merge all the starfiles in the current working directory and save them to a new file `particles.star`.
