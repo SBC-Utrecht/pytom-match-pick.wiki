@@ -1,5 +1,7 @@
 This page contains usage information for `pytom_merge_stars.py`.
 
+## Merging starfiles
+
 ### Usage
 
 `pytom_merge_stars.py` merges multiple starfiles into a single starfile. Basic usage of the script is, 
