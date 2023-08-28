@@ -1,6 +1,6 @@
 This page contains usage information for `pytom_create_template.py` and `pytom_create_mask.py`.
 
-Important:
+**Important**:
 - The template and mask need to have the same box size.
 - The template needs to have the same contrast as the tomogram (i.e. in both the particles are black/white).
 
