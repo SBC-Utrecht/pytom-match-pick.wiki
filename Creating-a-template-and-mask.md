@@ -1,1 +1,1 @@
-`pytom_create_template.py`
+`pytom_create_template.py` and `pytom_create_mask.py`
