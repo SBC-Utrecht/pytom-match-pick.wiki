@@ -6,6 +6,8 @@ Features in a tomogram that resemble a structural 'template' can be localized in
 
 ## Workflow
 
+Using this software consists of the following steps:
+
 1. Creating a template and mask
 2. Running template matching on a tomogram
 3. Extracting particles based on statistics
