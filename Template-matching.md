@@ -1,1 +1,64 @@
 This page contains usage information for `pytom_match_template.py`.
+
+## Matching the template
+
+
+### Usage
+
+```
+pytom_match_template.py 
+  [-h] 
+  -t TEMPLATE 
+  -m MASK 
+  -v TOMOGRAM 
+  [-d DESTINATION] 
+  -a TILT_ANGLES [TILT_ANGLES ...] 
+  [--per-tilt-weighting] 
+  --angular-search ANGULAR_SEARCH
+  [-s VOLUME_SPLIT VOLUME_SPLIT VOLUME_SPLIT] 
+  [--search-x SEARCH_X SEARCH_X] 
+  [--search-y SEARCH_Y SEARCH_Y] 
+  [--search-z SEARCH_Z SEARCH_Z]
+  [--voxel-size-angstrom VOXEL_SIZE_ANGSTROM] 
+  [--low-pass LOW_PASS] 
+  [--high-pass HIGH_PASS] 
+  -g GPU_IDS [GPU_IDS ...] 
+  [--log LOG]
+```
+
+### Parameters
+
+
+options:
+  -h, --help            show this help message and exit
+  -t TEMPLATE, --template TEMPLATE
+                        Template; MRC file.
+  -m MASK, --mask MASK  Mask with same box size as template; MRC file.
+  -v TOMOGRAM, --tomogram TOMOGRAM
+                        Tomographic volume; MRC file.
+  -d DESTINATION, --destination DESTINATION
+                        Folder to store the files produced by template matching.
+  -a TILT_ANGLES [TILT_ANGLES ...], --tilt-angles TILT_ANGLES [TILT_ANGLES ...]
+                        Tilt angles of the tilt-series, either the minimum and maximum values of the tilts (e.g. --tilt-angles -59.1 60.1) or a .rawtlt/.tlt file with all the angles (e.g.
+                        --tilt-angles tomo101.rawtlt). In case all the tilt angles are provided a more elaborate Fourier space constraint can be used
+  --per-tilt-weighting  Flag to set per tilt weighting, only makes sense if a file with all tilt angles has been provided. In case not set when a tilt angle file is provided, the minimum
+                        and maximum tilt angle are used to create a binary wedge.
+  --angular-search ANGULAR_SEARCH
+                        Options are: [7.00, 35.76, 19.95, 90.00, 18.00, 12.85, 38.53, 11.00, 17.86, 25.25, 50.00, 3.00]
+  -s VOLUME_SPLIT VOLUME_SPLIT VOLUME_SPLIT, --volume-split VOLUME_SPLIT VOLUME_SPLIT VOLUME_SPLIT
+                        Split the volume into smaller parts for the search, can be relevant if the volume does not fit into GPU memory. Format is x y z, e.g. --volume-split 1 2 1
+  --search-x SEARCH_X SEARCH_X
+                        Start and end indices of the search along the x-axis, e.g. --search-x 10 490
+  --search-y SEARCH_Y SEARCH_Y
+                        Start and end indices of the search along the y-axis, e.g. --search-x 10 490
+  --search-z SEARCH_Z SEARCH_Z
+                        Start and end indices of the search along the z-axis, e.g. --search-x 30 230
+  --voxel-size-angstrom VOXEL_SIZE_ANGSTROM
+                        Voxel spacing of tomogram/template in angstrom, if not provided will try to read from the MRC files. Argument is important for band-pass filtering!
+  --low-pass LOW_PASS   Apply a low-pass filter to the tomogram and template. Generally desired if the template was already filtered to a certain resolution. Value is the resolution in A.
+  --high-pass HIGH_PASS
+                        Apply a high-pass filter to the tomogram and template to reduce correlation with large low frequency variations. Value is a resolution in A, e.g. 500 could be
+                        appropriate as the CTF is often incorrectly modelled up to 50nm.
+  -g GPU_IDS [GPU_IDS ...], --gpu-ids GPU_IDS [GPU_IDS ...]
+                        GPU indices to run the program on.
+  --log LOG             Can be set to `info` or `debug`
