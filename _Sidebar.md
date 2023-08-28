@@ -1,6 +1,6 @@
 * [Home](Home)
 * [Usage](Usage)
-  * [Creating a template and mask](usage-template-and-mask-creation)
+  * [Creating a template and mask](creating-a-template-and-mask)
   * [Template matching](usage-template-matching)
   * [Extracting particles](usage-extracting-particles)
   * [Merging annotations](usage-merging-annotations)
