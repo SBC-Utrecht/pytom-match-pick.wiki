@@ -12,7 +12,7 @@ For usage you need at least a set of reconstructed tomograms in the MRC format a
 
 Using template matching in this software consists of the following steps:
 
-1. Creating a template and mask
+1. (Creating a template and mask)[creating-a-template-and-mask]
 2. Matching the template in a tomogram
 3. Extracting particles through curve fitting
 4. Merging annotations for export to other software
