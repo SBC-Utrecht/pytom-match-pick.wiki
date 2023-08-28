@@ -1,1 +1,1 @@
-`pytom_extract_candidates.py` and `pytom_estimate_roc.py`
+This page contains usage information for `pytom_extract_candidates.py` and `pytom_estimate_roc.py`.
