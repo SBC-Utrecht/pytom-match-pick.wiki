@@ -2,6 +2,7 @@ This page contains usage information for `pytom_create_template.py` and `pytom_c
 
 General tips:
 - The template and mask need to have the same box size.
+- The mask around the template can be quite tight to remove as much noise around the particles of interest.
 - The template needs to have the same contrast as the tomogram (i.e. in both the particles are black/white).
 - Cut the CTF for the template at the first zero crossing and apply a low pass filter to 30/40 A.
 
@@ -91,23 +92,19 @@ pytom_create_mask.py
 
 ### Parameters
 
-Create a mask for template matching. -- Marten Chaillet (@McHaillet)
-
-options:
-  -h, --help            show this help message and exit
-  -b BOX_SIZE, --box-size BOX_SIZE
-                        Shape of square box for the mask.
-  -o OUTPUT_FILE, --output-file OUTPUT_FILE
-                        Provide path to write output, needs to end in .mrc . If not provided file is written to current directory in the following format:
-                        ./mask_b[box_size]px_r[radius]px.mrc
-  --voxel-size VOXEL_SIZE
-                        Provide a voxel size to annotate the MRC (currently not used for any mask calculation).
-  -r RADIUS, --radius RADIUS
-                        Radius of the spherical mask in number of pixels. In case minor1 and minor2 are provided, this will be the radius of the ellipsoidal mask along the x-axis.
-  --radius-minor1 RADIUS_MINOR1
-                        Radius of the ellipsoidal mask along the y-axis in number of pixels.
-  --radius-minor2 RADIUS_MINOR2
-                        Radius of the ellipsoidal mask along the z-axis in number of pixels.
-  -s SIGMA, --sigma SIGMA
-                        Sigma of gaussian drop-off around the mask edges in number of pixels. Values in the range from 0.5-1.0 are usually sufficient for tomograms with 20A-10A voxel
-                        sizes.
+* ` -h, --help`
+  > show this help message and exit
+* ` -b BOX_SIZE, --box-size BOX_SIZE`
+  > Shape of square box for the mask.
+* ` -o OUTPUT_FILE, --output-file OUTPUT_FILE`
+  > Provide path to write output, needs to end in .mrc . If not provided file is written to current directory in the following format: ./mask_b[box_size]px_r[radius]px.mrc
+* ` --voxel-size VOXEL_SIZE`
+  > Provide a voxel size to annotate the MRC (currently not used for any mask calculation).
+* ` -r RADIUS, --radius RADIUS`
+  > Radius of the spherical mask in number of pixels. In case minor1 and minor2 are provided, this will be the radius of the ellipsoidal mask along the x-axis.
+* ` --radius-minor1 RADIUS_MINOR1`
+  > Radius of the ellipsoidal mask along the y-axis in number of pixels.
+* ` --radius-minor2 RADIUS_MINOR2`
+  > Radius of the ellipsoidal mask along the z-axis in number of pixels.
+* ` -s SIGMA, --sigma SIGMA`
+  > Sigma of gaussian drop-off around the mask edges in number of pixels. Values in the range from 0.5-1.0 are usually sufficient for tomograms with 20A-10A voxel sizes.
