@@ -1,1 +1,1 @@
-`pytom_match_template.py`
+This page contains usage information for `pytom_match_template.py`.
