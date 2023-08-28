@@ -5,8 +5,24 @@ This page contains usage information for `pytom_extract_candidates.py` and `pyto
 ### Usage
 
 
+```pytom_extract_candidates.py [-h] -j JOB_FILE -n NUMBER_OF_PARTICLES [--number-of-false-positives NUMBER_OF_FALSE_POSITIVES] -r RADIUS_PX [-c CUT_OFF] [--log LOG]```
+
 ### Parameters
 
+* ` -h, --help`            
+  > Show the help message and exit.
+* ` -j JOB_FILE, --job-file JOB_FILE`
+  > JSON file that contain all data on the template matching job, written out by pytom_match_template.py in the destination path.
+* ` -n NUMBER_OF_PARTICLES, --number-of-particles NUMBER_OF_PARTICLES`
+  > Maximum number of particles to extract from tomogram.
+* ` --number-of-false-positives NUMBER_OF_FALSE_POSITIVES`
+  > Number of false positives to determine the false alarm rate. Here one can increase the recall of the particle of interest at the expense of more false positives. The default value of 1 is recommended for particles that can be distinguished well from the background (high specificity).
+* ` -r RADIUS_PX, --radius-px RADIUS_PX`
+  > Particle radius in pixels in the tomogram. It is used during extraction to remove areas around peaks preventing double extraction.
+* ` -c CUT_OFF, --cut-off CUT_OFF`
+  > Override automated extraction cutoff estimation and instead extract the number_of_particles down to this LCCmax value. Set to -1 to guarantee extracting number_of_particles. Values larger than 1 make no sense as the correlation cannot be higher than 1.
+* ` --log LOG`
+  > Can be set to `info` or `debug`.
 
 ## Evaluate classification
 
