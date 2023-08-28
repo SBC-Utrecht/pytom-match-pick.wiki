@@ -1,1 +1,1 @@
-`pytom_merge_stars.py`
+This page contains usage information for `pytom_merge_stars.py`.
