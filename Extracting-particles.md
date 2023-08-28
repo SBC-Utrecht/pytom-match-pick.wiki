@@ -5,7 +5,9 @@ This page contains usage information for `pytom_extract_candidates.py` and `pyto
 ### Usage
 
 
-```pytom_extract_candidates.py [-h] -j JOB_FILE -n NUMBER_OF_PARTICLES [--number-of-false-positives NUMBER_OF_FALSE_POSITIVES] -r RADIUS_PX [-c CUT_OFF] [--log LOG]```
+```
+pytom_extract_candidates.py [-h] -j JOB_FILE -n NUMBER_OF_PARTICLES [--number-of-false-positives NUMBER_OF_FALSE_POSITIVES] -r RADIUS_PX [-c CUT_OFF] [--log LOG]
+```
 
 ### Parameters
 
