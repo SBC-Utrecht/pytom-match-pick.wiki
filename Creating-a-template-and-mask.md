@@ -1,1 +1,1 @@
-`pytom_create_template.py` and `pytom_create_mask.py`
+This page contains usage information for `pytom_create_template.py` and `pytom_create_mask.py`.
