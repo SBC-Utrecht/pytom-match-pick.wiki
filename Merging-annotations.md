@@ -24,4 +24,4 @@ The following options are available:
 * `-o OUTPUT_FILE, --output-file OUTPUT_FILE` 
   > Path for writing the output starfile.
 * `--log LOG` 
-  > Can be set to `info` or `debug` mode.
+  > Can be switched from default `info` to `debug` mode to be more verbose.
