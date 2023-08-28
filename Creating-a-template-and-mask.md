@@ -2,7 +2,7 @@ This page contains usage information for `pytom_create_template.py` and `pytom_c
 
 General tips:
 - The template and mask need to have the same box size.
-- The mask around the template can be quite tight to remove as much noise around the particles of interest.
+- The mask around the template can be quite tight to remove as much noise as possible around the particles of interest. ~ 20% overhang relative to the particle radius. 
 - The template needs to have the same contrast as the tomogram (i.e. in both the particles are black/white).
 - Cut the CTF for the template at the first zero crossing and apply a low pass filter to 30/40 A.
 
