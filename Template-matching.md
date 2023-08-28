@@ -2,6 +2,7 @@ This page contains usage information for `pytom_match_template.py`.
 
 ## Matching the template
 
+This script requires at least a tomogram, a template, a mask, the min and max tilt angles (for missing wedge constraint), an angular search, and a GPU index to run. The search can be limited along any dimensions with the `--search-x`, `--search-y`, and `--search-z` parameters, for example to skip some empty regions in the z-dimensions where the ice layer is not yet available, or to remove some reconstruction artifact region along the x-dimension. With the `--volume-split` option, a tomogram can be split into chunks to allow them to fit in GPU memory (useful for large tomograms). Providing multiple GPU's will allow the program to split the angular search (or the subvolume search) over multiple cards to speed up the algorithm. 
 
 ### Usage
 
@@ -45,7 +46,7 @@ pytom_match_template.py
 * ` --angular-search ANGULAR_SEARCH`
   > Options are: [7.00, 35.76, 19.95, 90.00, 18.00, 12.85, 38.53, 11.00, 17.86, 25.25, 50.00, 3.00]
 * ` -s VOLUME_SPLIT VOLUME_SPLIT VOLUME_SPLIT, --volume-split VOLUME_SPLIT VOLUME_SPLIT VOLUME_SPLIT`
-  > Split the volume into smaller parts for the search, can be relevant if the volume does not fit into GPU memory. Format is x y z, e.g. --volume-split 1 2 1
+  > Split the volume into smaller parts for the search, can be relevant if the volume does not fit into GPU memory. Format is x y z, e.g. --volume-split 1 2 1 will split y into 2 chunks, resulting in 2 subvolumes. --volume-split 2 2 1 will split x and y in 2 chunks, resulting in 2 x 2 = 4 subvolumes.
 * ` --search-x SEARCH_X SEARCH_X`
   > Start and end indices of the search along the x-axis, e.g. --search-x 10 490
 * `--search-y SEARCH_Y SEARCH_Y`
