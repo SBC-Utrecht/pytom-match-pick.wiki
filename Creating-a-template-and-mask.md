@@ -1,12 +1,12 @@
 This page contains usage information for `pytom_create_template.py` and `pytom_create_mask.py`.
 
-General tips:
+Troubleshooting:
 - The template and mask need to have the same box size.
-- The mask around the template can be quite tight to remove as much noise as possible around the particles of interest. ~ 10%-20% overhang relative to the particle radius. 
 - The template needs to have the same contrast as the tomogram (i.e. in both the particles are black/white).
-- Cut the CTF for the template at the first zero crossing and apply a low pass filter to 30/40 A.
 
 ## Generate the template
+
+Using an EM map as a reference structure generally leads to the best results. The template also needs to be CTF corrected but we often cut the CTF after the first zero crossing and apply a low pass filter to 30/40 A, due to defocus gradient effects leading to wrong CTF crossings and reducing the correlation.
 
 ### Usage
 
@@ -75,6 +75,8 @@ pytom_create_template.py
   > Can be set to `info` or `debug.
 
 ## Generate the mask
+
+The mask around the template can be quite tight to remove as much noise as possible around the particles of interest. We recommend around 10%-20% overhang relative to the particle radius. You can also generate an ellipsoidal mask, which you might need to reorient in chimera and resample to the grid of the template for particles that do not approximate well as a sphere. Optionally you could also create a structured mask around the template in external software (via thresholding and dilation for example).
 
 ### Usage
 
