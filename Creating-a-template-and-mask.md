@@ -76,7 +76,7 @@ pytom_create_template.py
 
 ## Generate the mask
 
-The mask around the template can be quite tight to remove as much noise as possible around the particles of interest. We recommend around 10%-20% overhang relative to the particle radius. You can also generate an ellipsoidal mask, which you might need to reorient in chimera and resample to the grid of the template for particles that do not approximate well as a sphere. Optionally you could also create a structured mask around the template in external software (via thresholding and dilation for example).
+The mask around the template can be quite tight to remove as much noise as possible around the particles of interest. We recommend around 10%-20% overhang relative to the particle radius. You can also generate an ellipsoidal mask for particles that do not approximate well as a sphere. Though you will probably need to reorient this mask in chimera and resample to the grid of the template. Optionally you could also create a structured mask around the template in external software (via thresholding and dilation for example). Take into account that non-spherical masks roughly double the template matching computation time.
 
 ### Usage
 
