@@ -1,5 +1,7 @@
 This page contains usage information for `pytom_extract_candidates.py` and `pytom_estimate_roc.py`.
 
+Both scripts run on the job file created in `pytom_match_template.py` which contains details about correlation statistics and the output files. The job file always has the format `[TOMO_ID]_job.json`.
+
 ## Extracting particles 
 
 ### Usage
