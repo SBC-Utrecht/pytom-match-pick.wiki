@@ -6,7 +6,14 @@ This page contains usage information for `pytom_extract_candidates.py` and `pyto
 
 
 ```
-pytom_extract_candidates.py [-h] -j JOB_FILE -n NUMBER_OF_PARTICLES [--number-of-false-positives NUMBER_OF_FALSE_POSITIVES] -r RADIUS_PX [-c CUT_OFF] [--log LOG]
+pytom_extract_candidates.py 
+  [-h] 
+  -j JOB_FILE 
+  -n NUMBER_OF_PARTICLES 
+  [--number-of-false-positives NUMBER_OF_FALSE_POSITIVES] 
+  -r RADIUS_PX 
+  [-c CUT_OFF] 
+  [--log LOG]
 ```
 
 ### Parameters
@@ -32,7 +39,17 @@ pytom_extract_candidates.py [-h] -j JOB_FILE -n NUMBER_OF_PARTICLES [--number-of
 ### Usage
 
 ```
-pytom_estimate_roc.py [-h] -j JOB_FILE -n NUMBER_OF_PARTICLES -r RADIUS_PX [--bins BINS] [--gaussian-peak GAUSSIAN_PEAK] [--force-peak] [--crop-plot] [--show-plot] [--log LOG]
+pytom_estimate_roc.py 
+  [-h] 
+  -j JOB_FILE 
+  -n NUMBER_OF_PARTICLES 
+  -r RADIUS_PX 
+  [--bins BINS] 
+  [--gaussian-peak GAUSSIAN_PEAK] 
+  [--force-peak] 
+  [--crop-plot] 
+  [--show-plot] 
+  [--log LOG]
 ```
 
 ### Parameters
