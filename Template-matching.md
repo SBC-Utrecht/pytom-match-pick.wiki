@@ -15,6 +15,7 @@ pytom_match_template.py
   [-h] 
   -t TEMPLATE 
   -m MASK 
+  [--non-spherical-mask]
   -v TOMOGRAM 
   [-d DESTINATION] 
   -a TILT_ANGLES [TILT_ANGLES ...] 
@@ -39,6 +40,8 @@ pytom_match_template.py
   > Template; MRC file.
 * ` -m MASK, --mask MASK`
   > Mask with same box size as template; MRC file.
+* ` --non-spherical-mask`
+  > Flag that sets the required computation for non-spherical mask inputs. Roughly doubles computation time, bus is essential when the mask is not a sphere.
 * ` -v TOMOGRAM, --tomogram TOMOGRAM`
   > Tomographic volume; MRC file.
 * ` -d DESTINATION, --destination DESTINATION`
