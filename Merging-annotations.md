@@ -1,5 +1,7 @@
 This page contains usage information for `pytom_merge_stars.py`.
 
+STAR files written out by the template matching module will have column header starting with `_ptm`, for example the `MicrographName` column has the format `_ptmMicrographName`. Some software relies on the header names starting with `_rln` (Warp for example). One can simply update the header by running the following command `sed -i 's/_ptm/_rln' SOME_FILE.star`. 
+
 ## Merging starfiles
 
 After running template matching and candidate extraction on multiple tomograms, each tomogram will have an individual starfile with particle annotations. Each starfile will contain the `MicrographName` column which refers back to the tomogram name. Multiple starfiles can therefore be appended to results in a large list which can be used in other software (such as RELION, WarpM) to load annotations. These software will link the annotations to specific tilt-series using the `MicrographName` column.
