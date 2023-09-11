@@ -8,6 +8,8 @@ Both scripts run on the job file created in `pytom_match_template.py` which cont
 
 The particle extraction has been updated to use the formula in [Rickgauer et al. (2017)](https://doi.org/10.7554/eLife.25648) for finding the extraction threshold based on the false alarm rate. This was not yet described in our [IJMS publication](https://www.mdpi.com/1422-0067/24/17/13375) but is essentially very similar to the Gaussian fit that we used. However, it is more reliable and specific to the standard deviation $\sigma$ of the search in each tomogram. `pytom_match_template.py` keeps track of $\sigma$ and stores in the job file. The user can specify a number of false positives to allow per tomogram with a minimum value of 1. It can be increased to make the extraction threshold more lenient which might increase the number of true positives at the expense of more false positives. The parameter should roughly correspond to the number of false positives that end up in the extracted particle list.
 
+Resulting STAR files have three colums with extraction statistics (`LCCmax`, `CutOff`, `SearchStd`). Dividing the `LCCmax` and the `CutOff` by the `SearchStd`, will express them as a number of standard deviations or 3D SNR, similar to [Rickgauer et al. (2017)](https://doi.org/10.7554/eLife.25648) and [Cruz-Leon et al. (2023)](https://doi.org/10.1101/2023.09.05.556310).
+
 ### Usage
 
 
