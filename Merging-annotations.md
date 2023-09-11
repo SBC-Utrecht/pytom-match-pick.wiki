@@ -1,6 +1,6 @@
 This page contains usage information for `pytom_merge_stars.py`.
 
-STAR files written out by the template matching module will have column header starting with `_ptm`, for example the `MicrographName` column has the format `_ptmMicrographName`. Some software relies on the header names starting with `_rln` (Warp for example). One can simply update the header by running the following command `sed -i 's/_ptm/_rln' SOME_FILE.star`. 
+STAR files written out by the template matching module will have column headers starting with `_ptm`, for example the `MicrographName` column has the format `_ptmMicrographName`. Some software relies on the header names starting with `_rln` (Warp for example). One can simply update the header by running the following command `sed -i 's/_ptm/_rln' SOME_FILE.star`. 
 
 ## Merging starfiles
 
