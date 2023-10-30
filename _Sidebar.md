@@ -1,4 +1,5 @@
 * [Home](Home)
+* [Tutorial](Tutorial)
 * [Usage](Usage)
   * [Creating a template and mask](creating-a-template-and-mask)
   * [Template matching](template-matching)
