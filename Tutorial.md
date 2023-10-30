@@ -1,8 +1,8 @@
 UNDER CONSTRUCTION
 
-The tutorial dataset can be downloaded from DataverseNL: https://doi.org/10.34894/TLGJCM.
+## Download the dataset and template map
 
-## Download the template map
+The tutorial dataset can be downloaded from DataverseNL: https://doi.org/10.34894/TLGJCM.
 
 We will use an EM map of the human 80S ribosome, [EMD-2938](https://www.emdataresource.org/EMD-2938), for this tutorial. Follow the link and go to the 'Download' page to get the file `emd_2938.map.gz`. We now need to unzip the structure, which on Linux systems can be done with:
 
@@ -16,7 +16,11 @@ Secondly, we need to make a softlink to this file with an .mrc extension instead
 ln -s emd_2938.map emd_2938.mrc
 ```
 
-## Generate template and mask
+# Matching with a binary wedge and simple CTF
+
+This section corresponds to the base method where the template is prepared by convolution with a single CTF and is adjusted with a binary wedge during the template matching run.
+
+## Preparing the template and mask
 
 We assume the following folder structure for this tutorial, with the current working directory `tm_tutorial` :
 
@@ -46,3 +50,23 @@ pytom_create_mask.py -o templates/mask_12px.mrc --box-size 40 --radius 12 --sigm
 
 The `--voxel-size` is not really required for the mask, but in case you want to open the mask and template in ChimeraX (or napari) they are automatically scaled to the right size. If you have ChimeraX/napari/3dmod available its anyway a good idea to open the mask and template at this point to get a feel for the data. The mask should always be 1 in the center and 0 outside with a smooth fall-off. The template should have contrast matching your tomogram (i.e. black if the tomogram has black objects, and white vice versa).
 
+## Running template matching
+
+
+
+
+# Enabling per-tilt-weighting and the whitening filter
+
+This is an extended method, that requires some more user data but also gives better results. 
+
+Firstly, once you pass a .tlt/.rawtlt file for the tilt-angles in `pytom_match_template.py`, you can enable `--per-tilt-weighting`. 
+
+- only running with `--per-tilt-weighting` will create a fanned wedge where each tilt is scaled by `cos(tilt_angle)`
+- providing a dose accumulation file .txt file will apply an exposure dependent Gaussian to each tilt 
+- providing a .defocus (IMOD file) or a .txt file with defocus values will model a CTF per tilt image (**Don't apply a CTF to the template beforehand in this case!**)
+
+Secondly, we will also enable spectrum whitening here. For this we do not need to provide any additional data, and it can also be used when only modelling a binary wedge. It should sharpen the correlation peaks by downweighing the low spatial frequencies and focusing more strongly on the high spatial frequencies.
+
+## Preparing the template and mask
+
+The template is prepared before the template matching run by only scaling to the correct pixel size and adjusting to the correct contrast. However, during the run you need to provide additional data, such as the defocus per tilt and the accumulated dose. We will also enable spectrum whitening to further sharpen the correlation peaks.
