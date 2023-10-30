@@ -69,4 +69,4 @@ Secondly, we will also enable spectrum whitening here. For this we do not need t
 
 ## Preparing the template and mask
 
-The template is prepared before the template matching run by only scaling to the correct pixel size and adjusting to the correct contrast. However, during the run you need to provide additional data, such as the defocus per tilt and the accumulated dose. We will also enable spectrum whitening to further sharpen the correlation peaks.
+The template is prepared before the template matching run by only scaling to the correct pixel size and adjusting to the correct contrast.
