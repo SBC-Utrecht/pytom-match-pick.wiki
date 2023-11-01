@@ -1,4 +1,4 @@
-UNDER CONSTRUCTION
+# TUTORIAL IS UNDER CONSTRUCTION
 
 ## Download the dataset and template map
 
