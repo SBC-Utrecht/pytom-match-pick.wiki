@@ -63,7 +63,7 @@ Firstly, once you pass a .tlt/.rawtlt file for the tilt-angles in `pytom_match_t
 
 - only running with `--per-tilt-weighting` will create a fanned wedge where each tilt is scaled by `cos(tilt_angle)`
 - providing a dose accumulation file .txt file will apply an exposure dependent Gaussian to each tilt 
-- providing a .defocus (IMOD file) or a .txt file with defocus values will model a CTF per tilt image (**Don't apply a CTF to the template beforehand in this case!**)
+- providing a .defocus (IMOD file) or a .txt file with defocus values will model a CTF per tilt image (**Don't apply a CTF to the template beforehand!**)
 
 Secondly, we will also enable spectrum whitening here. For this we do not need to provide any additional data, and it can also be used when only modelling a binary wedge. It should sharpen the correlation peaks by downweighing the low spatial frequencies and focusing more strongly on the high spatial frequencies.
 
