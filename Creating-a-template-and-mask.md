@@ -4,11 +4,13 @@ This page contains usage information for `pytom_create_template.py` and `pytom_c
 - The template and mask need to have the same box size.
 - The template needs to have the same contrast as the tomogram (e.g. the particles are black in both the tomogram and template).
 
-## Generate the template
+## Generating the template
 
-Using an EM map as a reference structure generally leads to the best results. The template also needs to be CTF corrected but we often cut the CTF after the first zero crossing and apply a low pass filter to 30/40 A, due to defocus gradient effects leading to wrong CTF crossings and reducing the correlation.
+Using an EM map as a reference structure generally leads to the best results. Alternatively a structure from the PDB can be converted in Chimera(X) using the molmap command to create an MRC file that models the electrostatic potential.
 
-In case all the neccesary parameters for CTF correction are passed to `pytom_match_template.py`, the CTF should not be applied here. We generally recommend passing all the CTF info to the template matching script as it is assumed to give improved results.
+Some form of CTF **must** be applied to the template:
+- In case all the neccesary parameters for CTF correction can be passed to `pytom_match_template.py`, you should only scale the template and adjust its contrast in this script.
+- Otherwise the template can be multiplied with a CTF here, in which case we often cut the CTF after the first zero crossing and apply a low pass filter at this resolution. This is due to defocus gradient effects leading to wrong CTF crossings and reducing the correlation.
 
 ### Usage
 
