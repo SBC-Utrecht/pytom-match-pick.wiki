@@ -12,7 +12,7 @@ Using an EM map as a reference structure generally leads to the best results. Al
 
 Some form of CTF **must** be applied to the template:
 - In case all the neccesary parameters for CTF correction can be passed to `pytom_match_template.py`, you should only scale the template and adjust its contrast in this script.
-- Otherwise the template can be multiplied with a CTF here, in which case we often cut the CTF after the first zero crossing and apply a low pass filter at this resolution. This is due to defocus gradient effects leading to wrong CTF crossings and reducing the correlation.
+- Otherwise the template can be multiplied with a CTF here, in which case we often cut the CTF after the first zero crossing and apply a low pass filter. This is due to defocus gradient effects leading to wrong CTF crossings and reducing the correlation.
 
 ### Usage
 
