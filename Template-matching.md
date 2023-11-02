@@ -20,7 +20,7 @@ _(As a side note, you can also only enable `--per-tilt-weighting` **without** do
 
 When enabling the CTF model here (with the defocus file), it is important that the template is not multiplied with a CTF before passing it to this script. The template only needs to be scaled to the correct pixel size and the contrast should be adjusted to match the contrast in the tomograms.
 
-Secondly, the tomogram should also be CTF corrected, for example by using IMODs strip-based CTF correction. However, software such as NovaCTF possibly provides even better results as the CTF correction model is more accurate.
+Secondly, the tomogram should also be CTF corrected, for example by using IMODs strip-based CTF correction. However, software such as NovaCTF likely provides even better results, especially for matching high-resolution signal, as the CTF correction model is more accurate.
 
 ### Spectrum whitening
 
