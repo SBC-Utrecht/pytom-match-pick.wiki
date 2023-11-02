@@ -8,6 +8,8 @@ This page contains usage information for `pytom_create_template.py` and `pytom_c
 
 Using an EM map as a reference structure generally leads to the best results. The template also needs to be CTF corrected but we often cut the CTF after the first zero crossing and apply a low pass filter to 30/40 A, due to defocus gradient effects leading to wrong CTF crossings and reducing the correlation.
 
+In case all the neccesary parameters for CTF correction are passed to `pytom_match_template.py`, the CTF should not be applied here. We generally recommend passing all the CTF info to the template matching script as it is assumed to give improved results.
+
 ### Usage
 
 ```
