@@ -8,14 +8,17 @@ Its crucial to consider the angular search for the particle of interest. The req
 
 In case the template matching is run with a non-spherical mask, it is essential to set the `--non-spherical-mask` flag. It requires a slight modification of the calculation that will roughly double the computation time, so only use non-spherical masks if absolutely necessary.
 
-### Using the 3D CTF model with dose and tilt weighting
+### Optimizing results: per tilt weighting with CTFs and dose accumulation
 
-Optimal results are obtained by using the full 3D CTF dose-weighted model. You will need to pass the following files:
+Optimal results are obtained by using the full 3D CTF dose-weighted model. You will need to pass the following files (and parameters):
+- the `--per-tilt-weighting` flag needs to be set.
 - a `.rawtlt` or `.tlt` file to the `--tilt-angles` parameter with all the tilt angles used to reconstruct the tomogram. Each line contains a single float value that specifies the tilt around the y-axis in degrees.
 - a `.txt` file to `--dose-accumulation` with the accumulated dose per tilt (assuming the same ordering as `.tlt`). Each line contains a single float specifying the accumulated dose in e-/A2.
 - a `.defocus` or `.txt` file to `--defocus-file` specifying the defocus of each tilt (in nm). The `.txt` file sticks to the same format as the dose-accumulation file. The `.defocus` files are output from IMOD and can be directly passed. The CTF will also require input for `--voltage`, `--amplitude-contrast`, and `--spherical-abberation`.
 
-When enabling these options, it is important that the template is not multiplied with a CTF before passing it to this script. The template only needs to be scaled to the correct pixel size and the contrast should be adjusted to match the contrast in the tomograms.
+(As a side note, you can also only enable `--per-tilt-weighting` **without** dose accumulation and CTFs, or **with either** dose accumulation or CTFs.)
+
+When enabling the CTF model here (with the defocus file), it is important that the template is not multiplied with a CTF before passing it to this script. The template only needs to be scaled to the correct pixel size and the contrast should be adjusted to match the contrast in the tomograms.
 
 Secondly, the tomogram should also be CTF corrected, for example by using IMODs strip-based CTF correction. However, software such as NovaCTF possibly provides even better results as the CTF correction model is more accurate.
 
