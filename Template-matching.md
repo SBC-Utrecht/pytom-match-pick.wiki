@@ -10,10 +10,14 @@ In case the template matching is run with a non-spherical mask, it is essential 
 
 ### Using the 3D CTF model with dose and tilt weighting
 
-Optimal results are obtained by using the full 3D CTF dose-weighted model. In that case it is important that the template is not multiplied with a CTF before passing it to this script. Besides that you will need to pass the following files:
+Optimal results are obtained by using the full 3D CTF dose-weighted model. You will need to pass the following files:
 - a `.rawtlt` or `.tlt` file to the `--tilt-angles` parameter with all the tilt angles used to reconstruct the tomogram. Each line contains a single float value that specifies the tilt around the y-axis in degrees.
 - a `.txt` file to `--dose-accumulation` with the accumulated dose per tilt (assuming the same ordering as `.tlt`). Each line contains a single float specifying the accumulated dose in e-/A2.
 - a `.defocus` or `.txt` file to `--defocus-file` specifying the defocus of each tilt (in nm). The `.txt` file sticks to the same format as the dose-accumulation file. The `.defocus` files are output from IMOD and can be directly passed. The CTF will also require input for `--voltage`, `--amplitude-contrast`, and `--spherical-abberation`.
+
+Besides these parameters, it is important that the template is not multiplied with a CTF before passing it to this script. Also, the template should match the contrast of the tomogram as it will be multiplied with a phase-flipped CTF (by taking the absolute of the CTF).
+
+Secondly, the tomogram should also be CTF corrected, for example by using IMODs strip-based CTF correction. However, software such as NovaCTF possibly provides even better results as the CTF correction model is more accurate.
 
 ### Spectrum whitening
 
