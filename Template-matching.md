@@ -56,7 +56,7 @@ pytom_match_template.py
 * ` -a TILT_ANGLES [TILT_ANGLES ...], --tilt-angles TILT_ANGLES [TILT_ANGLES ...]`
   > Tilt angles of the tilt-series, either the minimum and maximum values of the tilts (e.g. --tilt-angles -59.1 60.1) or a .rawtlt/.tlt file with all the angles (e.g. --tilt-angles tomo101.rawtlt). In case all the tilt angles are provided a more elaborate Fourier space constraint can be used.
 * ` --per-tilt-weighting` 
-  > Flag to activate per-tilt-weighting, only makes sense if a file with all tilt angles has been provided. In case not set, while a tilt angle file is provided, the minimum and maximum tilt angle are used to create a binary wedge. The base functionality creates a fanned wedge where each tilt is weighted by cos(tilt_angle). If dose accumulation and CTF parameters are provided these will all be incorporated in the tilt-weighting.
+  > Flag to activate per-tilt-weighting, only makes sense if a file with all tilt angles has been provided. In case not set, while a tilt angle file is provided, the minimum and maximum tilt angle are used to create a binary wedge. The base functionality of this flag creates a fanned wedge where each tilt is weighted by cos(tilt_angle). If dose accumulation and CTF parameters are provided these will all be incorporated in the tilt-weighting.
 * ` --angular-search ANGULAR_SEARCH`
   > Options are: [7.00, 35.76, 19.95, 90.00, 18.00, 12.85, 38.53, 11.00, 17.86, 25.25, 50.00, 3.00] Alternatively, a .txt file can be provided with three Euler angles (in radians) per line that define the angular search. Angle format is ZXZ anti-clockwise (see: https://www.ccpem.ac.uk/user_help/rotation_conventions.php).
 * ` --z-axis-rotational-symmetry Z_AXIS_ROTATIONAL_SYMMETRY`
@@ -75,6 +75,18 @@ pytom_match_template.py
   > Apply a low-pass filter to the tomogram and template. Generally desired if the template was already filtered to a certain resolution. Value is the resolution in A.
 * ` --high-pass HIGH_PASS`
   > Apply a high-pass filter to the tomogram and template to reduce correlation with large low frequency variations. Value is a resolution in A, e.g. 500 could be appropriate as the CTF is often incorrectly modelled up to 50nm.
+* ` --dose-accumulation DOSE_ACCUMULATION`
+  > Here you can provide a file that contains the accumulated dose at each tilt angle, assuming the same ordering of tilts as the tilt angle file. Format should be a .txt file with on each line a dose value in e-/A2 .
+* ` --defocus-file DEFOCUS_FILE`
+  > Here you can provide an IMOD defocus file (version 2 or 3) or a text file with defocus. The values, together with the other ctf parameters (amplitude contrast, voltage, spherical abberation, will be used to create a 3D CTF weighting function. IMPORTANT: if you provide this, the input template should not be modulated with a CTF beforehand. Format should be .defocus (IMOD) or .txt, same ordering as tilt angle list. The .txt file should contain a single defocus value (in nm) per line.
+* ` --amplitude-contrast AMPLITUDE_CONTRAST`
+  > Amplitude contrast fraction for CTF.
+* ` --spherical-abberation SPHERICAL_ABBERATION`
+  > Spherical abberation for CTF in mm.
+* ` --voltage VOLTAGE`     
+  > Voltage for CTF in keV.
+* ` --spectral-whitening`  
+  > Calculate a whitening filtering from the power spectrum of the tomogram; apply it to the tomogram patch and template. Effectively puts more weight on high resolution features and sharpens the correlation peaks.
 * ` -g GPU_IDS [GPU_IDS ...], --gpu-ids GPU_IDS [GPU_IDS ...]`
   > GPU indices to run the program on.
 * ` --log LOG`
