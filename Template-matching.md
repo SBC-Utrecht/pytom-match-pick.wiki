@@ -93,7 +93,7 @@ pytom_match_template.py
 * ` --dose-accumulation DOSE_ACCUMULATION`
   > Here you can provide a file that contains the accumulated dose at each tilt angle, assuming the same ordering of tilts as the tilt angle file. Format should be a .txt file with on each line a dose value in e-/A2 .
 * ` --defocus-file DEFOCUS_FILE`
-  > Here you can provide an IMOD defocus file (version 2 or 3) or a text file with defocus. The values, together with the other ctf parameters (amplitude contrast, voltage, spherical abberation, will be used to create a 3D CTF weighting function. IMPORTANT: if you provide this, the input template should not be modulated with a CTF beforehand. Format should be .defocus (IMOD) or .txt, same ordering as tilt angle list. The .txt file should contain a single defocus value (in nm) per line.
+  > Here you can provide an IMOD defocus file (version 2 or 3) or a text file with defocus values. This data, together with the other ctf parameters (amplitude contrast, voltage, spherical abberation), will be used to create a 3D CTF weighting function. IMPORTANT: if you provide this, the input template should not be modulated with a CTF beforehand. Format should be .defocus (IMOD) or .txt, same ordering as tilt angle list. The .txt file should contain a single defocus value (in nm) per line.
 * ` --amplitude-contrast AMPLITUDE_CONTRAST`
   > Amplitude contrast fraction for CTF.
 * ` --spherical-abberation SPHERICAL_ABBERATION`
