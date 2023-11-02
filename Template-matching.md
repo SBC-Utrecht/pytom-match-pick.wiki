@@ -21,16 +21,23 @@ pytom_match_template.py
   -a TILT_ANGLES [TILT_ANGLES ...] 
   [--per-tilt-weighting] 
   --angular-search ANGULAR_SEARCH
+  [--z-axis-rotational-symmetry Z_AXIS_ROTATIONAL_SYMMETRY]
   [-s VOLUME_SPLIT VOLUME_SPLIT VOLUME_SPLIT] 
   [--search-x SEARCH_X SEARCH_X] 
   [--search-y SEARCH_Y SEARCH_Y] 
   [--search-z SEARCH_Z SEARCH_Z]
   [--voxel-size-angstrom VOXEL_SIZE_ANGSTROM] 
   [--low-pass LOW_PASS] 
-  [--high-pass HIGH_PASS] 
+  [--high-pass HIGH_PASS]
+  [--dose-accumulation DOSE_ACCUMULATION] 
+  [--defocus-file DEFOCUS_FILE]
+  [--amplitude-contrast AMPLITUDE_CONTRAST]
+  [--spherical-abberation SPHERICAL_ABBERATION] 
+  [--voltage VOLTAGE]
+  [--spectral-whitening] 
   -g GPU_IDS [GPU_IDS ...] 
   [--log LOG]
-```
+``` 
 
 ### Parameters
 
@@ -49,9 +56,11 @@ pytom_match_template.py
 * ` -a TILT_ANGLES [TILT_ANGLES ...], --tilt-angles TILT_ANGLES [TILT_ANGLES ...]`
   > Tilt angles of the tilt-series, either the minimum and maximum values of the tilts (e.g. --tilt-angles -59.1 60.1) or a .rawtlt/.tlt file with all the angles (e.g. --tilt-angles tomo101.rawtlt). In case all the tilt angles are provided a more elaborate Fourier space constraint can be used.
 * ` --per-tilt-weighting` 
-  > Flag to set per tilt weighting, only makes sense if a file with all tilt angles has been provided. If not set, while a tilt angle file is provided, it will select minimum and maximum tilt angles from the list in the file to make a binary wedge. EXPERIMENTAL FEATURE, NOT RECOMMENDED.
+  > Flag to activate per-tilt-weighting, only makes sense if a file with all tilt angles has been provided. In case not set, while a tilt angle file is provided, the minimum and maximum tilt angle are used to create a binary wedge. The base functionality creates a fanned wedge where each tilt is weighted by cos(tilt_angle). If dose accumulation and CTF parameters are provided these will all be incorporated in the tilt-weighting.
 * ` --angular-search ANGULAR_SEARCH`
-  > Options are: [7.00, 35.76, 19.95, 90.00, 18.00, 12.85, 38.53, 11.00, 17.86, 25.25, 50.00, 3.00]
+  > Options are: [7.00, 35.76, 19.95, 90.00, 18.00, 12.85, 38.53, 11.00, 17.86, 25.25, 50.00, 3.00] Alternatively, a .txt file can be provided with three Euler angles (in radians) per line that define the angular search. Angle format is ZXZ anti-clockwise (see: https://www.ccpem.ac.uk/user_help/rotation_conventions.php).
+* ` --z-axis-rotational-symmetry Z_AXIS_ROTATIONAL_SYMMETRY`
+  > Integer value indicating the rotational symmetry of the template around the z-axis. The length of the rotation search will be shortened through division by this value. Only works for template symmetry around the z-axis.
 * ` -s VOLUME_SPLIT VOLUME_SPLIT VOLUME_SPLIT, --volume-split VOLUME_SPLIT VOLUME_SPLIT VOLUME_SPLIT`
   > Split the volume into smaller parts for the search, can be relevant if the volume does not fit into GPU memory. Format is x y z, e.g. --volume-split 1 2 1 will split y into 2 chunks, resulting in 2 subvolumes. --volume-split 2 2 1 will split x and y in 2 chunks, resulting in 2 x 2 = 4 subvolumes.
 * ` --search-x SEARCH_X SEARCH_X`
