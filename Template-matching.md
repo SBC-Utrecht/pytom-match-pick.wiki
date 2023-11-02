@@ -15,7 +15,7 @@ Optimal results are obtained by using the full 3D CTF dose-weighted model. You w
 - a `.txt` file to `--dose-accumulation` with the accumulated dose per tilt (assuming the same ordering as `.tlt`). Each line contains a single float specifying the accumulated dose in e-/A2.
 - a `.defocus` or `.txt` file to `--defocus-file` specifying the defocus of each tilt (in nm). The `.txt` file sticks to the same format as the dose-accumulation file. The `.defocus` files are output from IMOD and can be directly passed. The CTF will also require input for `--voltage`, `--amplitude-contrast`, and `--spherical-abberation`.
 
-Besides these parameters, it is important that the template is not multiplied with a CTF before passing it to this script. Also, the template should match the contrast of the tomogram as it will be multiplied with a phase-flipped CTF (by taking the absolute of the CTF).
+When enabling these options, it is important that the template is not multiplied with a CTF before passing it to this script. The template only needs to be scaled to the correct pixel size and the contrast should be adjusted to match the contrast in the tomograms.
 
 Secondly, the tomogram should also be CTF corrected, for example by using IMODs strip-based CTF correction. However, software such as NovaCTF possibly provides even better results as the CTF correction model is more accurate.
 
