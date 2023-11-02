@@ -8,6 +8,17 @@ Its crucial to consider the angular search for the particle of interest. The req
 
 In case the template matching is run with a non-spherical mask, it is essential to set the `--non-spherical-mask` flag. It requires a slight modification of the calculation that will roughly double the computation time, so only use non-spherical masks if absolutely necessary.
 
+### Using 3D CTF with dose and tilt weighting
+
+Optimal results are obtained by using the full 3D CTF dose-weighted model. In that case it is important that the template is not multiplied with a CTF before passing it to this script. Besides that you will need to pass the following files:
+- a `.rawtlt` or `.tlt` file to the `--tilt-angles` parameter with all the tilt angles used to reconstruct the tomogram. Each line contains a single float value that specifies the tilt around the y-axis in degrees.
+- a `.txt` file to `--dose-accumulation` with the accumulated dose per tilt (assuming the same ordering as `.tlt`). Each line contains a single float specifying the accumulated dose in e-/A2.
+- a `.defocus` or `.txt` file to `--defocus-file` specifying the defocus of each tilt in nm. The `.txt` file sticks to the same format as the dose-accumulation file. The `.defocus` files are output from IMOD and can be directly passed. The CTF will also require input for `--voltage`, `--amplitude-contrast`, and `--spherical-abberation`.
+
+### Spectrum whitening
+
+Spectrum whitening generally gives improved results by sharpening the correlation peaks. It is activated with the `--spectral-whitening` flag and does not require any further user input.
+
 ### Usage
 
 ```
