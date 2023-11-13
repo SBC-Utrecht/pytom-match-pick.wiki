@@ -37,7 +37,7 @@ tm_tutorial/
 Now we can generate a template for the template matching run (assuming `emd_2938.mrc` is in your `~/Downloads` folder):
 
 ```
-pytom_create_template.py -i /data2/mchaillet/structures/em_maps/emd_2938.mrc -o templates/emd2938_ctf.mrc --input-voxel-size 1.1 --output-voxel-size-angstrom 13.79 --center -c -z 3 -a 0.08 -v 200 --Cs 2.7 --cut-after-first-zero -b 50
+pytom_create_template.py -i ~/structures/em_maps/emd_2938.mrc -o templates/emd2938_ctf.mrc --input-voxel-size 1.1 --output-voxel-size-angstrom 13.79 --center -c -z 3 -a 0.08 -v 200 --Cs 2.7 --cut-after-first-zero -b 50
 ```
 
 We convolute the template with a single CTF at this point of the tutorial and use it on all the tomograms (even though each tilt-series will have slightly different defocus values). As we also cut the CTF after the first zero crossing and apply a low pass filter to 40A we are anyway not looking to match all the available signal in the tomogram. For large objects (such as ribosomes) we have plenty of signal for sensitive detection at these resolutions, and by filtering we also prevent bias.
@@ -53,7 +53,7 @@ The `--voxel-size` is not really required for the mask, but in case you want to 
 ## Running template matching
 
 ```
-pytom_match_template.py -t templates/emd_2938_ctf.mrc -m templates/mask.mrc -v ../HEKFWT_27-7-20E/cryocare/tomograms/tutorial/tomo200528_100.mrc -d tutorial_simple/ -a ../HEKFWT_27-7-20E/cryocare/tomograms/tutorial/tomo200528_100.rawtlt --angular-search 7.00 --voxel-size 13.79 --low-pass 40 -g 0 1 2 3
+pytom_match_template.py -t templates/emd_2938_ctf.mrc -m templates/mask.mrc -v dataset/tomo200528_100.mrc -d tutorial_simple/ -a dataset/tomo200528_100.rawtlt --angular-search 7.00 --voxel-size 13.79 --low-pass 40 -g 0 1 2 3
 ```
 
 
@@ -74,7 +74,7 @@ Secondly, we will also enable spectrum whitening here. For this we do not need t
 The template is prepared before the template matching run by only scaling to the correct pixel size and adjusting to the correct contrast.
 
 ```
-pytom_create_template.py -i /data2/mchaillet/structures/em_maps/emd_2938.mrc -o templates/emd_2938.mrc --input-voxel-size 1.1 --output-voxel-size-angstrom 13.79 --center -b 50 --invert
+pytom_create_template.py -i ~/structures/em_maps/emd_2938.mrc -o templates/emd_2938.mrc --input-voxel-size 1.1 --output-voxel-size-angstrom 13.79 --center -b 50 --invert
 ```
 
 For the mask we use the same one we made before, `template/mask.mrc`.
@@ -82,6 +82,6 @@ For the mask we use the same one we made before, `template/mask.mrc`.
 ## Running matching
 
 ```
-pytom_match_template.py -t templates/emd_2938_ctf.mrc -m templates/mask.mrc -v ../HEKFWT_27-7-20E/cryocare/tomograms/tutorial/tomo200528_100.mrc -d tutorial_full/ -a ../HEKFWT_27-7-20E/cryocare/tomograms/tutorial/tomo200528_100.rawtlt --angular-search 7.00 --voxel-size 13.79 --low-pass 40 --per-tilt-weighting --dose-accumulation ../HEKFWT_27-7-20E/cryocare/tomograms/tutorial/tomo200528_100_dose.txt --defocus-file ../HEKFWT_27-7-20E/cryocare/tomograms/tutorial/tomo200528_100.defocus --amplitude-contrast 0.08 --spherical-abberation 2.7 --voltage 200 --spectral-whitening -g 0 1 2 3
+pytom_match_template.py -t templates/emd_2938_ctf.mrc -m templates/mask.mrc -v dataset/tomo200528_100.mrc -d tutorial_full/ -a dataset/tomo200528_100.rawtlt --angular-search 7.00 --voxel-size 13.79 --low-pass 40 --per-tilt-weighting --dose-accumulation dataset/tomo200528_100_dose.txt --defocus-file dataset/tomo200528_100.defocus --amplitude-contrast 0.08 --spherical-abberation 2.7 --voltage 200 --spectral-whitening -g 0 1 2 3
 ```
 
