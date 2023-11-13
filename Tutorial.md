@@ -16,12 +16,6 @@ Secondly, we need to make a softlink to this file with an .mrc extension instead
 ln -s emd_2938.map emd_2938.mrc
 ```
 
-# Matching with a binary wedge and simple CTF
-
-This section corresponds to the base method where the template is prepared by convolution with a single CTF and is adjusted with a binary wedge during the template matching run.
-
-## Preparing the template and mask
-
 We assume the following folder structure for this tutorial, with the current working directory `tm_tutorial` :
 
 ```
@@ -30,9 +24,16 @@ tm_tutorial/
 ¦  +- tomo200528_100.mrc
 ¦  +- tomo200528_101.mrc
 ¦  +- ...
-+- results/
++- results_simple/
++- results_full/
 +- templates/
 ```
+
+# Matching with a binary wedge and simple CTF
+
+This section corresponds to the base method where the template is prepared by convolution with a single CTF and is adjusted with a binary wedge during the template matching run.
+
+## Preparing the template and mask
 
 Now we can generate a template for the template matching run (assuming `emd_2938.mrc` is in your `~/Downloads` folder):
 
