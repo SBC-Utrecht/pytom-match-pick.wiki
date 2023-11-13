@@ -37,7 +37,19 @@ tm_tutorial/
 Now we can generate a template for the template matching run (assuming `emd_2938.mrc` is in your `~/Downloads` folder):
 
 ```
-pytom_create_template.py -i ~/structures/em_maps/emd_2938.mrc -o templates/emd2938_ctf.mrc --input-voxel-size 1.1 --output-voxel-size-angstrom 13.79 --center -c -z 3 -a 0.08 -v 200 --Cs 2.7 --cut-after-first-zero -b 50
+pytom_create_template.py \
+ -i ~/structures/em_maps/emd_2938.mrc \
+ -o templates/emd2938_ctf.mrc \
+ --input-voxel-size 1.1 \
+ --output-voxel-size-angstrom 13.79 \
+ --center \
+ --ctf-correction \
+ -z 3 \
+ -a 0.08 \
+ -v 200 \
+ --Cs 2.7 \
+ --cut-after-first-zero \
+ -b 50
 ```
 
 We convolute the template with a single CTF at this point of the tutorial and use it on all the tomograms (even though each tilt-series will have slightly different defocus values). As we also cut the CTF after the first zero crossing and apply a low pass filter to 40A we are anyway not looking to match all the available signal in the tomogram. For large objects (such as ribosomes) we have plenty of signal for sensitive detection at these resolutions, and by filtering we also prevent bias.
@@ -45,7 +57,12 @@ We convolute the template with a single CTF at this point of the tutorial and us
 Secondly, we need a mask with the same box size as the template and a radius that fully encompasses our ribosome structure. The diameter of a ribosome is roughly 300A, which means we need at least (300A / 13.79A =) 22 pixels to cover the ribosome. With some overhang we extend it to 24 pixels diameter, and therefore set the mask radius (`--radius`) to 12 pixels. The mask will also need a smooth fall-off to prevent aliasing artifacts, which we set with `--sigma`:
 
 ```
-pytom_create_mask.py -b 50 -o templates/mask.mrc --voxel-size 13.79 -r 12 -s 1
+pytom_create_mask.py \
+ -b 50 \
+ -o templates/mask.mrc \
+ --voxel-size 13.79 \
+ -r 12 \
+ -s 1
 ```
 
 The `--voxel-size` is not really required for the mask, but in case you want to open the mask and template in ChimeraX (or napari) they are automatically scaled to the right size. If you have ChimeraX/napari/3dmod available its anyway a good idea to open the mask and template at this point to get a feel for the data. The mask should always be 1 in the center and 0 outside with a smooth fall-off. The template should have contrast matching your tomogram (i.e. black if the tomogram has black objects, and white vice versa).
@@ -53,7 +70,16 @@ The `--voxel-size` is not really required for the mask, but in case you want to 
 ## Running template matching
 
 ```
-pytom_match_template.py -t templates/emd_2938_ctf.mrc -m templates/mask.mrc -v dataset/tomo200528_100.mrc -d tutorial_simple/ -a dataset/tomo200528_100.rawtlt --angular-search 7.00 --voxel-size 13.79 --low-pass 40 -g 0 1 2 3
+pytom_match_template.py \ 
+ -t templates/emd_2938_ctf.mrc \
+ -m templates/mask.mrc \
+ -v dataset/tomo200528_100.mrc \
+ -d tutorial_simple/ \
+ -a dataset/tomo200528_100.rawtlt \
+ --angular-search 7.00 \
+ --voxel-size 13.79 \
+ --low-pass 40 \
+ -g 0 1 2 3
 ```
 
 
@@ -74,7 +100,14 @@ Secondly, we will also enable spectrum whitening here. For this we do not need t
 The template is prepared before the template matching run by only scaling to the correct pixel size and adjusting to the correct contrast.
 
 ```
-pytom_create_template.py -i ~/structures/em_maps/emd_2938.mrc -o templates/emd_2938.mrc --input-voxel-size 1.1 --output-voxel-size-angstrom 13.79 --center -b 50 --invert
+pytom_create_template.py \
+ -i ~/structures/em_maps/emd_2938.mrc \
+ -o templates/emd_2938.mrc \
+ --input-voxel-size 1.1 \
+ --output-voxel-size-angstrom 13.79 \
+ --center \
+ -b 50 \
+ --invert
 ```
 
 For the mask we use the same one we made before, `template/mask.mrc`.
