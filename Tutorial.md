@@ -26,7 +26,7 @@ We assume the following folder structure for this tutorial, with the current wor
 
 ```
 tm_tutorial/
-+- tomograms/
++- dataset/
 ¦  +- tomo200528_100.mrc
 ¦  +- tomo200528_101.mrc
 ¦  +- ...
@@ -82,6 +82,22 @@ For the mask we use the same one we made before, `template/mask.mrc`.
 ## Running matching
 
 ```
-pytom_match_template.py -t templates/emd_2938_ctf.mrc -m templates/mask.mrc -v dataset/tomo200528_100.mrc -d tutorial_full/ -a dataset/tomo200528_100.rawtlt --angular-search 7.00 --voxel-size 13.79 --low-pass 40 --per-tilt-weighting --dose-accumulation dataset/tomo200528_100_dose.txt --defocus-file dataset/tomo200528_100.defocus --amplitude-contrast 0.08 --spherical-abberation 2.7 --voltage 200 --spectral-whitening -g 0 1 2 3
+pytom_match_template.py 
+ -t templates/emd_2938.mrc 
+ -m templates/mask.mrc 
+ -v dataset/tomo200528_100.mrc 
+ -d tutorial_full/ 
+ -a dataset/tomo200528_100.rawtlt
+ --angular-search 7.00
+ --voxel-size 13.79
+ --low-pass 40
+ --per-tilt-weighting
+ --dose-accumulation dataset/tomo200528_100_dose.txt
+ --defocus-file dataset/tomo200528_100.defocus
+ --amplitude-contrast 0.08
+ --spherical-abberation 2.7
+ --voltage 200
+ --spectral-whitening
+ -g 0 1 2 3
 ```
 
