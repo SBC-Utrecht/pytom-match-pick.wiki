@@ -1,14 +1,16 @@
 # TUTORIAL IS UNDER CONSTRUCTION
 
+In this tutorial we are going to use template matching to detect human 80S ribosomes using only the large ribosomal subunit (60S). As the tutorial dataset imaged isolated ER-derived vesicles with a 200 keV microscope, and the ice layer thickness is on the order of ~180 nm, the contrast is quite good and therefore we are only using the 60S subunit to make it more challenging. This also allows us to demonstrate some optimizations that can be made to maximize correlation. As a side note, using [baited reconstruction](https://elifesciences.org/reviewed-preprints/90486) can also be a good way to prevent bias in the template search. 
+
 ## Preparing the dataset and template
 
-The tutorial dataset can be downloaded from DataverseNL: https://doi.org/10.34894/TLGJCM.
+The tutorial dataset can be downloaded from DataverseNL: https://doi.org/10.34894/TLGJCM. The tomograms were generated from a small subset of [EMPIAR-11751](https://www.ebi.ac.uk/empiar/EMPIAR-11751/). A quick overview of the preprocessing workflow: (1) MotionCor2 was used to correct the motion in raw movie frames, (2) ctfplotter from IMOD was used to estimate defocus values, (3) ctfphaseflip from IMOD was used to do strip-based phaseflipping, and (4) AreTomo was used to reconstructing weighted-back-projected tomograms with 5x5 local patches. Besides the tomograms (in MRC format), we provide for each tomogram a `.rawtlt` file with tilt angles, a `_dose.txt` file with accumulated dose per frame, and a `.defocus` file with per tilt defocus values.
 
 We will use a PDB model of the human 80S ribosome for this tutorial, [6qzp](https://www.rcsb.org/structure/6QZP). In order to prepare this structure, follow the link and download the .cif file.
 
 To prepare this structure we open it in ChimeraX and use the following command in the Chimera command line to create a simple electrostatic potential model of the 60S large ribosomal subunit: `molmap #1/L? 5 gridSpacing 1.724`. This means we sample the map on a 1.724A grid (which corresponds to the tilt-series of this dataset) and at a resolution of 5A. `#1/L?` selects only chains starting with L from loaded model 1. Afterwards save the generated potential as an .mrc file, for example `6qzp_60S.mrc`.
 
-We assume the following folder structure for this tutorial, with the current working directory `tm_tutorial` :
+Finally, we assume the following folder structure for this tutorial, with the current working directory `tm_tutorial` :
 
 ```
 tm_tutorial/
