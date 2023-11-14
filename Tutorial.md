@@ -29,7 +29,7 @@ tm_tutorial/
 
 This section corresponds to the base method where the template is prepared by convolution with a single CTF and is adjusted with a binary wedge during the template matching run.
 
-Matching only the 60S subunit with this method is hard, however using the full ribosome (and low pass filtering to 40A) we were able to perfectly localize ribosomes in this dataset.
+Matching only the 60S subunit with the binary wedge and simple CTF is difficult, however using the full ribosome (and low pass filtering to 40A) we were able to perfectly localize ribosomes in this dataset.
 
 ## Preparing the template and mask
 
