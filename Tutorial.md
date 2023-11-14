@@ -1,20 +1,12 @@
 # TUTORIAL IS UNDER CONSTRUCTION
 
-## Download the dataset and template map
+## Preparing the dataset and template
 
 The tutorial dataset can be downloaded from DataverseNL: https://doi.org/10.34894/TLGJCM.
 
-We will use an EM map of the human 80S ribosome, [EMD-2938](https://www.emdataresource.org/EMD-2938), for this tutorial. Follow the link and go to the 'Download' page to get the file `emd_2938.map.gz`. We now need to unzip the structure, which on Linux systems can be done with:
+We will use a PDB model of the human 80S ribosome for this tutorial, [6qzp](https://www.rcsb.org/structure/6QZP). In order to prepare this structure, follow the link and download the .cif file.
 
-```
-gzip -dk emd_2938.map.gz
-```
-
-Secondly, we need to make a softlink to this file with an .mrc extension instead of .map, as the underlying filetype is actually .mrc, and we don't check for other filetypes:
-
-```
-ln -s emd_2938.map emd_2938.mrc
-```
+To prepare this structure we open it in ChimeraX and use the following command in the Chimera command line to create a simple electrostatic potential model of the 60S large ribosomal subunit: `molmap #1/L? 5 gridSpacing 1.724`. This means we sample the map on a 1.724A grid (which corresponds to the tilt-series of this dataset) and at a resolution of 5A. `#1/L?` selects only chains starting with L from loaded model 1. Afterwards save the generated potential as an .mrc file, for example `6qzp_60S.mrc`.
 
 We assume the following folder structure for this tutorial, with the current working directory `tm_tutorial` :
 
