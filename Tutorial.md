@@ -6,9 +6,7 @@ In this tutorial we are going to use template matching to detect human 80S ribos
 
 The tutorial dataset can be downloaded from DataverseNL: https://doi.org/10.34894/TLGJCM. The tomograms were generated from a small subset of [EMPIAR-11751](https://www.ebi.ac.uk/empiar/EMPIAR-11751/). A quick overview of the preprocessing workflow: (1) MotionCor2 was used to correct the motion in raw movie frames, (2) ctfplotter from IMOD was used to estimate defocus values, (3) ctfphaseflip from IMOD was used to do strip-based phaseflipping, and (4) AreTomo was used to reconstructing weighted-back-projected tomograms with 5x5 local patches. Besides the tomograms (in MRC format), we provide for each tomogram a `.rawtlt` file with tilt angles, a `_dose.txt` file with accumulated dose per frame, and a `.defocus` file with per tilt defocus values.
 
-We will use a PDB model of the human 80S ribosome for this tutorial, [6qzp](https://www.rcsb.org/structure/6QZP). In order to prepare this structure, follow the link and download the .cif file.
-
-To prepare this structure we open it in ChimeraX and use the following command in the Chimera command line to create a simple electrostatic potential model of the 60S large ribosomal subunit: `molmap #1/L? 5 gridSpacing 1.724`. This means we sample the map on a 1.724A grid (which corresponds to the tilt-series of this dataset) and at a resolution of 5A. `#1/L?` selects only chains starting with L from loaded model 1. Afterwards save the generated potential as an .mrc file, for example `6qzp_60S.mrc`.
+We will use a PDB model of the human 80S ribosome for this tutorial, [6qzp](https://www.rcsb.org/structure/6QZP). To prepare the structure, first download the `.cif` file from the PDB. Then, the structure can be opened in ChimeraX and with the following command in the ChimeraX command line, a simple electrostatic potential model of the 60S large ribosomal subunit can be generated: `molmap #1/L? 5 gridSpacing 1.724`. This means we sample the map on a 1.724A grid (which corresponds to the tilt-series of this dataset) and at a resolution of 5A. `#1/L?` selects only chains starting with L from loaded model 1. Afterwards save the generated potential as an .mrc file, for example `6qzp_60S.mrc`.
 
 Finally, we assume the following folder structure for this tutorial, with the current working directory `tm_tutorial` :
 
@@ -16,11 +14,15 @@ Finally, we assume the following folder structure for this tutorial, with the cu
 tm_tutorial/
 +- dataset/
 ¦  +- tomo200528_100.mrc
+¦  +- tomo200528_100.rawtlt
+¦  +- tomo200528_100.defocus
+¦  +- tomo200528_100_dose.txt
 ¦  +- tomo200528_101.mrc
 ¦  +- ...
++- templates/
+¦  +- 6qzp_60S.mrc
 +- results_simple/
 +- results_full/
-+- templates/
 ```
 
 # Matching with a binary wedge and simple CTF
