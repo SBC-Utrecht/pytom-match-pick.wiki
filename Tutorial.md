@@ -32,6 +32,7 @@ tm_tutorial/
 +- templates/
 ¦  +- 6qzp_60S.mrc
 ¦  +- 6qzp_80S.mrc
++- results_80S/
 +- results_simple/
 +- results_full/
 ```
@@ -84,13 +85,21 @@ pytom_match_template.py \
  -t templates/80S_ctf.mrc \
  -m templates/mask.mrc \
  -v dataset/tomo200528_100.mrc \
- -d tutorial_simple/ \
+ -d results_80S/ \
  -a dataset/tomo200528_100.rawtlt \
  --angular-search 7.00 \
  --voxel-size 13.79 \
  --low-pass 40 \
  -g 0 1 2 3
 ```
+
+To visualize the results it can be very informative to open the tomogram and score map side-by-side in Napari. Which looks something like this:
+
+| Slice 81 of dataset/tomo200528_100.mrc |  Slice 81 of results_80S/tomo200528_100_scores.mrc |
+:---------------------------------------:|:---------------------------------------------------:
+<img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/ec277687-960a-4171-9a26-903bcfc91a1f" width="400"> | <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/6c039465-505f-4eb6-933a-6d84c5ef43d9" width="400">
+
+Then we calculate the receiver operator curve (ROC) to estimate true positives using `pytom_estimate_roc.py`:
 
 # Matching the 60S ribosome with a binary wedge and simple CTF
 
@@ -129,7 +138,7 @@ pytom_match_template.py \
  -t templates/60S_ctf.mrc \
  -m templates/mask.mrc \
  -v dataset/tomo200528_100.mrc \
- -d tutorial_simple/ \
+ -d results_simple/ \
  -a dataset/tomo200528_100.rawtlt \
  --angular-search 7.00 \
  --voxel-size 13.79 \
@@ -161,7 +170,7 @@ pytom_create_template.py \
  --input-voxel-size 1.1 \
  --output-voxel-size-angstrom 13.79 \
  --center \
- -b 50 \
+ -b 80 \
  --invert
 ```
 
@@ -174,7 +183,7 @@ pytom_match_template.py \
  -t templates/emd_2938.mrc \
  -m templates/mask.mrc \
  -v dataset/tomo200528_100.mrc \
- -d tutorial_full/ \
+ -d results_full/ \
  -a dataset/tomo200528_100.rawtlt \
  --angular-search 7.00 \
  --voxel-size 13.79 \
