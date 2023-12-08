@@ -1,4 +1,4 @@
-# TUTORIAL IS UNDER CONSTRUCTION
+# TUTORIAL IS FUNCTIONAL
 
 In this tutorial we are going to use template matching to detect human 80S ribosomes in sample of ER-derived microsomes. As the tutorial dataset imaged isolated ER-derived vesicles with a 200 keV microscope, and the ice layer thickness is on the order of ~180 nm, the contrast is quite good. So, to make it more challenging, we are also going to test matching with only the 60S subunit. This way we can demonstrate some optimizations that can be made to maximize correlation. Besides, using [baited reconstruction](https://elifesciences.org/reviewed-preprints/90486) can also be a good way to prevent bias in the template search. 
 
