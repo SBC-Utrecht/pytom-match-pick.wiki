@@ -12,11 +12,7 @@ We will use a PDB model of the human 80S ribosome for this tutorial, [6qzp](http
 
 This means we sample the map on a 1.724A grid (which corresponds to the tilt-series of this dataset) and at a resolution of 5A. `#1/L?` selects only chains starting with L from loaded model 1. Afterwards save the generated potential as an .mrc file, for example `6qzp_60S.mrc`.
 
-Also generate a model of the full 80S ribosome:
-
-```molmap #1 5 gridSpacing 1.724```.
-
-Save this model as 6qzp_80S.mrc.
+Secondly, you need to download a map from the EMDB for a full cryo-EM map of the ribosome: https://www.emdataresource.org/EMD-2938.
 
 Finally, we assume the following folder structure for this tutorial, with the current working directory `tm_tutorial` :
 
@@ -31,7 +27,7 @@ tm_tutorial/
 ¦  +- ...
 +- templates/
 ¦  +- 6qzp_60S.mrc
-¦  +- 6qzp_80S.mrc
+¦  +- emd_2938.mrc
 +- results_80S/
 +- results_simple/
 +- results_full/
@@ -47,17 +43,16 @@ Now we can generate a template for the template matching run:
 
 ```
 pytom_create_template.py \
- -i templates/6qzp_80S.mrc \
+ -i templates/emd_2938.mrc \
  -o templates/80S_ctf.mrc \
- --input-voxel-size 1.724 \
- --output-voxel-size-angstrom 13.79 \
+ --input-voxel 1.1 \
+ --output-voxel 13.79 \
  --center \
  --ctf-correction \
  -z 3 \
  -a 0.08 \
  -v 200 \
  --Cs 2.7 \
- --cut-after-first-zero \
  --flip-phase \
  --invert \
  -b 80
