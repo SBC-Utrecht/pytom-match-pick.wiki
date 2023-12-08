@@ -1,6 +1,6 @@
 # TUTORIAL IS UNDER CONSTRUCTION
 
-In this tutorial we are going to use template matching to detect human 80S ribosomes using only the large ribosomal subunit (60S). As the tutorial dataset imaged isolated ER-derived vesicles with a 200 keV microscope, and the ice layer thickness is on the order of ~180 nm, the contrast is quite good and therefore we are only using the 60S subunit to make it more challenging. This also allows us to demonstrate some optimizations that can be made to maximize correlation. As a side note, using [baited reconstruction](https://elifesciences.org/reviewed-preprints/90486) can also be a good way to prevent bias in the template search. 
+In this tutorial we are going to use template matching to detect human 80S ribosomes in sample of ER-derived microsomes. As the tutorial dataset imaged isolated ER-derived vesicles with a 200 keV microscope, and the ice layer thickness is on the order of ~180 nm, the contrast is quite good. So, to make it more challenging, we are also going to test matching with only the 60S subunit. This way we can demonstrate some optimizations that can be made to maximize correlation. Besides, using [baited reconstruction](https://elifesciences.org/reviewed-preprints/90486) can also be a good way to prevent bias in the template search. 
 
 ## Preparing the dataset and template
 
@@ -63,7 +63,7 @@ pytom_create_template.py \
  -b 80
 ```
 
-We convolute the template with a single CTF at this point of the tutorial and use it on all the tomograms (even though each tilt-series will have slightly different defocus values). As we also cut the CTF after the first zero crossing and apply a low pass filter to 40A we are anyway not looking to match all the available signal in the tomogram. For large objects (such as ribosomes) we have plenty of signal for sensitive detection at these resolutions, and by filtering we also prevent bias.
+The `--ctf-correction` option convolutes the template with a single 3D-CTF with the specified defocus to roughly match the appearance of the particles in the tomograms. Even though each tilt-series will have different defocus values, for full ribosomes this is usually sufficient. The `--flip-phase` option takes the `absolute()` of the CTF before applying it. This is because the tomograms have been CTF-corrected which is done through phase-flipping. Since the `absolute()` operation makes all the values positive and our input map is white, we get back a white template. However, phase-flipping in IMOD does not invert the contrast to white, so finally the `--invert` flag needs to be set to make the template black.
 
 Secondly, we need a mask with the same box size as the template and a radius that fully encompasses our ribosome structure. The diameter of a ribosome is roughly 300A, which means we need at least (300A / 13.79A =) 22 pixels to cover the ribosome. With some overhang we extend it to 24 pixels diameter, and therefore set the mask radius (`--radius`) to 12 pixels. The mask will also need a smooth fall-off to prevent aliasing artifacts, which we set with `--sigma`:
 
@@ -80,6 +80,8 @@ The `--voxel-size` is not really required for the mask, but in case you want to 
 
 ## Running template matching
 
+The template matching for the 80S ribosome can be started as follows:
+
 ```
 pytom_match_template.py \ 
  -t templates/80S_ctf.mrc \
@@ -93,7 +95,9 @@ pytom_match_template.py \
  -g 0 1 2 3
 ```
 
-To visualize the results it can be very informative to open the tomogram and score map side-by-side in Napari. Which looks something like this:
+A low-pass filter of 40A is set to prevent bias. Then, the angular search is calculated from the Crowther criterion using a diameter $d$ of 300A and a $r_{max}$ of 1/40 ${A^{-1}}$ (due to the low-pass filter), which results in a roughly 7° increment ([see this wiki page for more info on the required sampling](https://github.com/SBC-Utrecht/pytom-template-matching-gpu/wiki/template-matching)). Here, the program was started on the system GPU's with indexes 0, 1, 2 and 3. This will automatically distribute the angular search over multiple graphics cards. You might need to change this to `-g 0` if you are running on a workstation with a single GPU.
+
+To visualize the results it can be very informative to open the tomogram and score map side-by-side in Napari. Which should look like this:
 
 | Slice 81 of dataset/tomo200528_100.mrc |  Slice 81 of results_80S/tomo200528_100_scores.mrc |
 :---------------------------------------:|:---------------------------------------------------:
@@ -103,11 +107,11 @@ Then we calculate the receiver operator curve (ROC) to estimate true positives u
 
 # Matching the 60S ribosome with a binary wedge and simple CTF
 
-This section corresponds to the base method where the template is prepared by convolution with a single CTF and is adjusted with a binary wedge during the template matching run.
+Now, let's apply the same base method using only the 60S subunit.
 
 ## Preparing the template and mask
 
-Now we can generate a template for the template matching run:
+The 60S template can be generated with this command:
 
 ```
 pytom_create_template.py \
@@ -127,9 +131,7 @@ pytom_create_template.py \
  -b 80
 ```
 
-We convolute the template with a single CTF at this point of the tutorial and use it on all the tomograms (even though each tilt-series will have slightly different defocus values). As we also cut the CTF after the first zero crossing and apply a low pass filter to 40A we are anyway not looking to match all the available signal in the tomogram. For large objects (such as ribosomes) we have plenty of signal for sensitive detection at these resolutions, and by filtering we also prevent bias.
-
-We will use the same mask as we created in the first part, i.e. `templates/mask.mrc`.
+The mask can be left identical to the first part, i.e. `templates/mask.mrc`.
 
 ## Running template matching
 
@@ -146,16 +148,15 @@ pytom_match_template.py \
  -g 0 1 2 3
 ```
 
-
 # Enabling per-tilt-weighting and the whitening filter
 
 This is an extended method, that requires some more user data but also gives better results. 
 
-Firstly, once you pass a .tlt/.rawtlt file for the tilt-angles in `pytom_match_template.py`, you can enable `--per-tilt-weighting`. 
+Firstly, when you pass a .tlt/.rawtlt file for the tilt-angles in `pytom_match_template.py`, you can enable `--per-tilt-weighting`. 
 
 - only running with `--per-tilt-weighting` will create a fanned wedge where each tilt is scaled by `cos(tilt_angle)`
 - providing a dose accumulation file .txt file will apply an exposure dependent Gaussian to each tilt 
-- providing a .defocus (IMOD file) or a .txt file with defocus values will model a CTF per tilt image (**Don't apply a CTF to the template beforehand!**)
+- providing a .defocus (IMOD file) or a .txt file with defocus values will model a CTF per tilt image (**It's very important to not convolve the template with a CTF beforehand in this case!**)
 
 Secondly, we will also enable spectrum whitening here. For this we do not need to provide any additional data, and it can also be used when only modelling a binary wedge. It should sharpen the correlation peaks by downweighing the low spatial frequencies and focusing more strongly on the high spatial frequencies.
 
@@ -165,22 +166,24 @@ The template is prepared before the template matching run by only scaling to the
 
 ```
 pytom_create_template.py \
- -i ~/structures/em_maps/emd_2938.mrc \
- -o templates/emd_2938.mrc \
- --input-voxel-size 1.1 \
+ -i templates/6qzp_60S.mrc \
+ -o templates/60S.mrc \
+ --input-voxel-size 1.724 \
  --output-voxel-size-angstrom 13.79 \
  --center \
  -b 80 \
  --invert
 ```
 
-For the mask we use the same one we made before, `template/mask.mrc`.
+For the mask we use the same one we made before, i.e. `template/mask.mrc`.
 
 ## Running matching
 
+The full command for this part is:
+
 ```
 pytom_match_template.py \
- -t templates/emd_2938.mrc \
+ -t templates/60S.mrc \
  -m templates/mask.mrc \
  -v dataset/tomo200528_100.mrc \
  -d results_full/ \
