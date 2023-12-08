@@ -105,7 +105,7 @@ To visualize the results it can be very informative to open the tomogram and sco
 
 Then we calculate the receiver operator curve (ROC) to estimate true positives using `pytom_estimate_roc.py`:
 
-# Matching the 60S ribosome with a binary wedge and simple CTF
+# Matching the 60S ribosomal subunit with a binary wedge and simple CTF
 
 Now, let's apply the same base method using only the 60S subunit.
 
