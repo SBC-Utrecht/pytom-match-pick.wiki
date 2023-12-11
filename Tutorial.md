@@ -106,7 +106,7 @@ pytom_estimate_roc.py \
  -n 800 \
  -r 8 \
  --bins 16 \
- --crop-plotpytom_estimate_roc.py
+ --crop-plot > tutorial_80S/tomo200528_100_roc.log
 ```
 
 This will automatically write a file to the folder where the job file is located (`tomo200528_100_roc.svg`).
