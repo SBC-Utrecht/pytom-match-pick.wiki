@@ -94,14 +94,19 @@ A low-pass filter of 40A is set to prevent bias. Then, the angular search is cal
 
 To visualize the results it can be very informative to open the tomogram and score map side-by-side in Napari. Which should look like this:
 
-| Slice 69 of dataset/tomo200528_100.mrc and results_80S/tomo200528_100_scores.mrc |
+| Slice 69 of `dataset/tomo200528_100.mrc` and `results_80S/tomo200528_100_scores.mrc` |
 | ---- |
 | <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/cc5ba624-9a9d-48d6-a886-ea5c8b866888" width="800"> |
 
 Then we calculate the receiver operator curve (ROC) to estimate true positives using:
 
 ```
-pytom_estimate_roc.py -j tutorial_80S/tomo200528_100_job.json -n 800 -r 8 --bins 16 --crop-plotpytom_estimate_roc.py
+pytom_estimate_roc.py \
+ -j tutorial_80S/tomo200528_100_job.json \
+ -n 800 \
+ -r 8 \
+ --bins 16 \
+ --crop-plotpytom_estimate_roc.py
 ```
 
 This will automatically write a file to the folder where the job file is located (`tomo200528_100_roc.svg`).
