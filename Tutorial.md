@@ -172,6 +172,18 @@ pytom_match_template.py \
  -g 0 1 2 3
 ```
 
+| Slice 69 of `dataset/tomo200528_100.mrc` and `results_simple/tomo200528_100_scores.mrc` (in Napari) |
+| ---- |
+| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/8629dffe-2296-46f7-98a9-65ce3477a387" width="800"> |
+
+
+
+| ROC curve (`tutorial_simple/tomo200528_100_roc.svg`) |
+| ---- |
+| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/e965cce2-8c44-4ff7-b4e3-c251b10e9933" width="800"> |
+
+
+
 # Enabling per-tilt-weighting and the whitening filter
 
 This is an extended method, that requires some more user data but also gives better results. 
@@ -224,4 +236,15 @@ pytom_match_template.py \
  --spectral-whitening \
  -g 0 1 2 3
 ```
+
+| Slice 69 of `dataset/tomo200528_100.mrc` and `results_full/tomo200528_100_scores.mrc` (in Napari) |
+| ---- |
+| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/bd7a3673-a1d5-40f1-beb5-2544ffdbb8ef" width="800"> |
+
+
+
+| ROC curve (`tutorial_full/tomo200528_100_roc.svg`) |
+| ---- |
+| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/74433383-4e68-48e0-b4dc-0b81092e29a8" width="800"> |
+
 
