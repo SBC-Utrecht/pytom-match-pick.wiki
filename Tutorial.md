@@ -95,13 +95,12 @@ A low-pass filter of 40A is set to prevent bias. Then, the angular search is cal
 To visualize the results it can be very informative to open the tomogram and score map side-by-side in Napari. Which should look like this:
 
 | Slice 69 of dataset/tomo200528_100.mrc and results_80S/tomo200528_100_scores.mrc |
-:---------------------------------------:
-<img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/2244105f-3794-4e37-880b-df560486684e" width="800">
+:---------------------------------------:|
+<img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/cc5ba624-9a9d-48d6-a886-ea5c8b866888" width="800">
 
 Then we calculate the receiver operator curve (ROC) to estimate true positives using `pytom_estimate_roc.py`:
 
 <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/7f745ca2-d9a4-40f7-adfb-a8c96fd0906b" width="800">
-
 
 # Matching the 60S ribosomal subunit with a binary wedge and simple CTF
 
