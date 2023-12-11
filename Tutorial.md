@@ -106,10 +106,11 @@ pytom_estimate_roc.py \
  -n 800 \
  -r 8 \
  --bins 16 \
- --crop-plot > tutorial_80S/tomo200528_100_roc.log
+ --crop-plot \ 
+> tutorial_80S/tomo200528_100_roc.log
 ```
 
-This will automatically write a file to the folder where the job file is located (`tomo200528_100_roc.svg`).
+This will automatically write a file to the folder where the job file is located (`tomo200528_100_roc.svg`). Additionally, here the terminal output is also written to the file `tutorial_80S/tomo200528_100_roc.log` as it contains some info on the estimated number of particles in the sample.
 
 | ROC curve (`tutorial_80S/tomo200528_100_roc.svg`) |
 | ---- |
