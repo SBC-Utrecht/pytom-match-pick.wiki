@@ -276,6 +276,6 @@ pytom_estimate_roc.py \
 
 From the ROC curve it now also seems that we get a clean estimate of the 60S subunits in the sample, without gold marker interference the fit is much better.
 
-To improve the results even further, the angular sampling needs to be increased. For the part 2 and part 3 of this tutorial, we removed the low-pass filter. This means template matching is now including resolution up to `1 / (pixel_size * 2)` $A^{-1}$, which changes the required angular sampling to 5°. Running the job with `--angular-sampling 3.00` sets the sampling to what we need at least, the ROC curve from this update looks as follows:
+To improve the results even further, the angular sampling needs to be increased. For the part 2 and part 3 of this tutorial, we removed the low-pass filter. This means template matching is now including resolution up to 1 / 27.58 $A^{-1}$ (i.e. 2 * pixel_size), which changes the required angular sampling to 5°. Running the job with `--angular-sampling 3.00` sets the sampling to what we need at least. This is at the cost of ~10x longer runtime, for us 1 hour on 4 GPU's (GTX 1080Ti). The ROC curve from this update looks as follows:
 
 
