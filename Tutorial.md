@@ -33,7 +33,7 @@ tm_tutorial/
 +- results_full/
 ```
 
-# Matching the 80S ribosome with a binary wedge and simple CTF
+# Part 1: Matching the 80S ribosome with a binary wedge and simple CTF
 
 This section corresponds to the base method where the template is prepared by convolution with a single CTF and is adjusted with a binary wedge during the template matching run.
 
@@ -129,7 +129,7 @@ Alternatively, `pytom_extract_candidates.py` also has a default extraction cut-o
 
 It produces a very similar result: the script prints the estimated cut-off to the terminal (`0.197`) (very similar to the ROC estimated cut-off) and it also extracts ~160 particles. (Take care: the previous STAR file is overwritten.)
 
-# Matching the 60S ribosomal subunit with a binary wedge and simple CTF
+# Part 2: Matching the 60S ribosomal subunit with a binary wedge and simple CTF
 
 Now, let's apply the same base method using only the 60S subunit.
 
@@ -149,7 +149,6 @@ pytom_create_template.py \
  -a 0.08 \
  -v 200 \
  --Cs 2.7 \
- --cut-after-first-zero \
  --flip-phase \
  --invert \
  -b 80
@@ -158,6 +157,8 @@ pytom_create_template.py \
 The mask can be left identical to the first part, i.e. `templates/mask.mrc`.
 
 ## Running template matching
+
+Template matching is run for the 60S subunit, where the low-pass filter is now removed to include more high-resolution information in the template matching. This also introduces more bias, but is needed for these smaller complexes. It can also easily be checked if the results are biased by testing whether the small subunit appears in subtomogram averages.
 
 ```
 pytom_match_template.py \ 
@@ -168,23 +169,37 @@ pytom_match_template.py \
  -a dataset/tomo200528_100.rawtlt \
  --angular-search 7.00 \
  --voxel-size 13.79 \
- --low-pass 40 \
  -g 0 1 2 3
 ```
+
+Again, the slice and score map can be visualized in Napari:
 
 | Slice 69 of `dataset/tomo200528_100.mrc` and `results_simple/tomo200528_100_scores.mrc` (in Napari) |
 | ---- |
 | <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/8629dffe-2296-46f7-98a9-65ce3477a387" width="800"> |
 
+Matching only with the 60S subunit greatly reduces the peak height at the actual ribosome locations. Instead gold markers now start correlating heavily with the template and get higher values than the particles of interest. The reason is two-fold: (1) the size of the template has become smaller and (2) the switch from an EM-map to a PDB based model usually reduces correlation. The second point (2) can be caused by the electrostatic potential modelling with the simplistic molmap, which does not consider atom number and solvent embedding, but also because EM-maps might contain some additional heterogeneous densities.
 
+The ROC curve is now estimated with: 
+
+```
+pytom_estimate_roc.py \
+ -j tutorial_simple/tomo200528_100_job.json \
+ -n 800 \
+ -r 8 \
+ --bins 16 \
+ --crop-plot  > tutorial_simple/tomo200528_100_roc.log
+```
 
 | ROC curve (`tutorial_simple/tomo200528_100_roc.svg`) |
 | ---- |
-| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/e965cce2-8c44-4ff7-b4e3-c251b10e9933" width="800"> |
+| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/3f29390a-41fd-4a5d-8710-6d82a08fab54" width="800"> |
 
+The loss of quality is also visible in the ROC curve. Even though the reported quality is still quite good (RUC), it is clear that the curve fit is not proper. This is due to the three mixed distributions that now appear: the left-most correctly fitted background noise (blue curve), the middle peak is from 60S subunits and the right-most peak from gold markers. The particle of interest and gold markers are both fitted with as true positives (orange curve).
 
+Sadly, gold markers (but also carbon film, and ice) can quite often interfer with template matching because of their high scattering potential leading to edges with very high signal-to-noise ratio (SNR). One way of dealing with this, is gold marker removal for which their are tools in IMOD, and also deep-learning based tools (e.g. [fidder](https://teamtomo.org/fidder/)), that remove gold markers on the tilt-image level before tomographic reconstruction. Alternatively, in the final part of this tutorial (see below) we will try to optimize the template matching by using a more advanced weighting scheme for tilt-series. 
 
-# Enabling per-tilt-weighting and the whitening filter
+# Part 3: Enabling per-tilt-weighting and the whitening filter
 
 This is an extended method, that requires some more user data but also gives better results. 
 
@@ -226,7 +241,6 @@ pytom_match_template.py \
  -a dataset/tomo200528_100.rawtlt \
  --angular-search 7.00 \
  --voxel-size 13.79 \
- --low-pass 40 \
  --per-tilt-weighting \
  --dose-accumulation dataset/tomo200528_100_dose.txt \
  --defocus-file dataset/tomo200528_100.defocus \
@@ -237,14 +251,31 @@ pytom_match_template.py \
  -g 0 1 2 3
 ```
 
+Again, visualization in Napari:
+
 | Slice 69 of `dataset/tomo200528_100.mrc` and `results_full/tomo200528_100_scores.mrc` (in Napari) |
 | ---- |
 | <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/bd7a3673-a1d5-40f1-beb5-2544ffdbb8ef" width="800"> |
 
+The peaks are now much sharper compared to the score-map of part 1 of this tutorial, i.e. only occupying single pixels. This is mainly due to the spectrum whitening. Importantly, the correlations with the gold markers are now much lower than in part 2 and mostly drop below the correlation of the 60S subunits. 
 
+ROC curve estimation:
+
+```
+pytom_estimate_roc.py \
+ -j tutorial_full/tomo200528_100_job.json \
+ -n 800 \
+ -r 8 \
+ --bins 16 \
+ --crop-plot  > tutorial_full/tomo200528_100_roc.log
+```
 
 | ROC curve (`tutorial_full/tomo200528_100_roc.svg`) |
 | ---- |
-| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/74433383-4e68-48e0-b4dc-0b81092e29a8" width="800"> |
+| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/b43e7c32-7b10-4626-bbf5-de8576ab1487" width="800"> |
+
+From the ROC curve it now also seems that we get a clean estimate of the 60S subunits in the sample, without gold marker interference the fit is much better.
+
+To improve the results even further, the angular sampling needs to be increased. For the part 2 and part 3 of this tutorial, we removed the low-pass filter. This means template matching is now including resolution up to `1 / (pixel_size * 2)` $A^{-1}$, which changes the required angular sampling to 5°. Running the job with `--angular-sampling 3.00` sets the sampling to what we need at least, the ROC curve from this update looks as follows:
 
 
