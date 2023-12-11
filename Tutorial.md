@@ -98,9 +98,17 @@ To visualize the results it can be very informative to open the tomogram and sco
 | ---- |
 | <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/cc5ba624-9a9d-48d6-a886-ea5c8b866888" width="800"> |
 
-Then we calculate the receiver operator curve (ROC) to estimate true positives using `pytom_estimate_roc.py`:
+Then we calculate the receiver operator curve (ROC) to estimate true positives using:
 
-<img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/7f745ca2-d9a4-40f7-adfb-a8c96fd0906b" width="800">
+```
+pytom_estimate_roc.py -j tutorial_80S/tomo200528_100_job.json -n 800 -r 8 --bins 16 --crop-plotpytom_estimate_roc.py
+```
+
+This will automatically write a file to the folder where the job file is located (`tomo200528_100_roc.svg`).
+
+| ROC curve (`tutorial_80S/tomo200528_100_roc.svg`) |
+| ---- |
+| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/7f745ca2-d9a4-40f7-adfb-a8c96fd0906b" width="800"> |
 
 # Matching the 60S ribosomal subunit with a binary wedge and simple CTF
 
