@@ -94,7 +94,7 @@ A low-pass filter of 40A is set to prevent bias. Then, the angular search is cal
 
 To visualize the results it can be very informative to open the tomogram and score map side-by-side in Napari. Which should look like this:
 
-| Slice 69 of `dataset/tomo200528_100.mrc` and `results_80S/tomo200528_100_scores.mrc` |
+| Slice 69 of `dataset/tomo200528_100.mrc` and `results_80S/tomo200528_100_scores.mrc` (in Napari) |
 | ---- |
 | <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/cc5ba624-9a9d-48d6-a886-ea5c8b866888" width="800"> |
 
@@ -109,7 +109,7 @@ pytom_estimate_roc.py \
  --crop-plot  > tutorial_80S/tomo200528_100_roc.log
 ```
 
-This will automatically write a file to the folder where the job file is located (`tomo200528_100_roc.svg`). Additionally, here the terminal output is also written to the file `tutorial_80S/tomo200528_100_roc.log` as it contains some info on the estimated number of particles in the sample. Catting the log file in the terminal (`cat tutorial_80S/tomo200528_100_roc.log`), the estimated number of true positives is approx. 180 ribosomes.
+This will automatically write a file to the folder where the job file is located (`tomo200528_100_roc.svg`). Additionally, here the terminal output is also written to the file `tutorial_80S/tomo200528_100_roc.log` as it contains some info on the estimated number of particles in the sample. Catting the log file in the terminal (`cat tutorial_80S/tomo200528_100_roc.log`), the estimated number of total true positives is approx. 180 ribosomes.
 
 | ROC curve (`tutorial_80S/tomo200528_100_roc.svg`) |
 | ---- |
@@ -123,11 +123,11 @@ pytom_extract_candidates.py -j tutorial_80S/tomo200528_100_job.json -n 300 -r 8 
 
 This will extract ~160 particles and save their annotations to the file `tutorial_80S/tomo200528_100_particles.star`.
 
-`pytom_extract_candidates.py` also has a default extraction cut-off estimation that can also work well. Running the command without the `-c` parameter:
+Alternatively, `pytom_extract_candidates.py` also has a default extraction cut-off estimation that can work well. Run the command without the `-c` parameter:
 
 `pytom_extract_candidates.py -j tutorial_80S/tomo200528_100_job.json -n 300 -r 8`
 
-produces a very similar result. The script prints the estimated cut-off to the terminal (`0.197`) which is very similar to the ROC estimated cut-off. It also extracts ~160 particles.
+It produces a very similar result: the script prints the estimated cut-off to the terminal (`0.197`) (very similar to the ROC estimated cut-off) and it also extracts ~160 particles. (Take care: the previous STAR file is overwritten.)
 
 # Matching the 60S ribosomal subunit with a binary wedge and simple CTF
 
