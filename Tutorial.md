@@ -303,4 +303,4 @@ Here, `--gaussian-peak` is an index into the histogram bins and serves as an ini
 
 # Conclusion
 
-We hope you enjoyed our tutorial on learning gpu-acculated template matching in cryo-ET! If you ran into any issues during the tutorial please let us know on our [github issues page](https://github.com/SBC-Utrecht/pytom-template-matching-gpu/issues). Via our website's [contact page](https://pytom.sites.uu.nl/contact/) you can also reach out to use with specific questions about running the software for your specific data.
+We hope you enjoyed our tutorial on learning gpu-acculated template matching in cryo-ET! If you ran into any issues during the tutorial please let us know on our [github issues page](https://github.com/SBC-Utrecht/pytom-template-matching-gpu/issues). Via our website's [contact page](https://pytom.sites.uu.nl/contact/) you can also reach out to use with specific questions about running the software for your dataset.
