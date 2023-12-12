@@ -276,6 +276,29 @@ pytom_estimate_roc.py \
 
 From the ROC curve it now also seems that we get a clean estimate of the 60S subunits in the sample, without gold marker interference the fit is much better.
 
-To improve the results even further, the angular sampling needs to be increased. For the part 2 and part 3 of this tutorial, we removed the low-pass filter. This means template matching is now including resolution up to 1 / 27.58 $A^{-1}$ (i.e. 2 * pixel_size), which changes the required angular sampling to 5°. Running the job with `--angular-sampling 3.00` sets the sampling to what we need at least. This is at the cost of ~10x longer runtime, for us 1 hour on 4 GPU's (GTX 1080Ti). The ROC curve from this update looks as follows:
+## Increasing the angular sampling
 
+To improve the results even further, the angular sampling needs to be increased. For part 2 and part 3 of this tutorial, we removed the low-pass filter. This means template matching is now including resolution up to 1 / 27.58 $A^{-1}$ (i.e. 2 * pixel_size), which changes the required angular sampling to 5°. Running the template matching command from part 3 with `--angular-sampling 3.00` is the only available setting to have at least a 5° increment (the sampling distributions are precalculated. This is at the cost of a ~10x longer runtime. For us it took one hour on 4 GPU's (GTX 1080Ti). The ROC curve from this update looks as follows (`pytom_estimate_roc.py  -j tutorial_ultra/tomo200528_100_job.json  -n 800  -r 8  --bins 16  --crop-plot`):
 
+<img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/467171b9-0466-4ba2-8251-feae543c28dc" width="800">
+
+The fit does not seem ideal, but it is hard to estimate with the number of particles in the sample. It is possible to force the fitting of the particle distribution by providing a histogram index for the peak of the gaussias, as such:
+
+```
+pytom_estimate_roc.py \
+ -j tutorial_ultra/tomo200528_100_job.json \
+ -n 800 \
+ -r 8 \
+ --bins 16 \
+ --crop-plot \
+ --gaussian-peak 7 \
+ --force-peak
+```
+
+Here, `--gaussian-peak` is an index into the histogram bins and serves as an initial estimate for the particle gaussian. As we specify 16 bins, this points to the 7th bin (from the left) of the histogram. The flag `--force-peak` actually tells the script to take the specified peak index as the mean of that gaussian without any flexibility. The result looks as follows, which is arguably a better fit:
+
+<img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/66501b84-96c1-4a46-803c-896fae8acd1a" width="800">
+
+# Conclusion
+
+We hope you enjoyed our tutorial on learning gpu-acculated template matching in cryo-ET! If you ran into any issues during the tutorial please let us know on our [github issues page](https://github.com/SBC-Utrecht/pytom-template-matching-gpu/issues). Via our website's [contact page](https://pytom.sites.uu.nl/contact/) you can also reach out to use with specific questions about running the software for your specific data.
