@@ -75,7 +75,7 @@ The `--voxel-size` is not really required for the mask, but in case you want to 
 | ---- |
 | <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/8eb5593f-49d9-4541-a4cb-452be67bacd9" width="400"> |
 
-*Note: there are some interpolation artifacts in the image from centering, but those will get masked out.
+*Note: there are some interpolation artifacts in the image from centering, but those fall outside the mask radius. It is also possible to turn off centering (`--center` in `pytom_create_template.py`) if the input is already well centered.
 
 ## Running template matching
 
