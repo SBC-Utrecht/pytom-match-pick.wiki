@@ -276,7 +276,7 @@ From the ROC curve it now also seems that we get a clean estimate of the 60S sub
 
 ## Increasing the angular sampling
 
-To improve the results even further, the angular sampling needs to be increased. For part 2 and part 3 of this tutorial, we removed the low-pass filter. This means template matching is now including resolution up to 1 / 27.58 $A^{-1}$ (i.e. 2 * pixel_size), which changes the required angular sampling to 5°. Running the template matching command from part 3 with `--angular-sampling 3.00` is the only available setting to have at least a 5° increment (the sampling distributions are precalculated. This is at the cost of a ~10x longer runtime. For us it took one hour on 4 GPU's (GTX 1080Ti). The ROC curve from this update looks as follows (`pytom_estimate_roc.py  -j tutorial_ultra/tomo200528_100_job.json  -n 800  -r 8  --bins 16  --crop-plot`):
+To improve the results even further, the angular sampling needs to be increased. For part 2 and part 3 of this tutorial, we removed the low-pass filter. This means template matching is now including resolution up to 1 / 27.58 $A^{-1}$ (i.e. 2 * pixel_size), which changes the required angular sampling to 5°. Running the template matching command from part 3 with `--angular-sampling 3.00` is the only available setting to have at least a 5° increment (the sampling distributions are precalculated). This is at the cost of a ~10x longer runtime. For us it took one hour on 4 GPU's (GTX 1080Ti). The ROC curve from this update looks as follows (`pytom_estimate_roc.py  -j tutorial_ultra/tomo200528_100_job.json  -n 800  -r 8  --bins 16  --crop-plot`):
 
 | ROC curve 3° sampling |
 | ---- |
