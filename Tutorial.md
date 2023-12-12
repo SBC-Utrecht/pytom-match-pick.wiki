@@ -278,7 +278,7 @@ pytom_estimate_roc.py \
 | ---- |
 | <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/b43e7c32-7b10-4626-bbf5-de8576ab1487" width="800"> |
 
-From the ROC curve it now also seems that we get a clean estimate of the 60S subunits in the sample, without gold marker interference the fit is much better.
+From the ROC curve it now also seems that we get a cleaner estimate of the 60S subunits in the sample, with less gold marker interference the fit is much better.
 
 ## Increasing the angular sampling
 
