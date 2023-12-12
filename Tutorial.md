@@ -2,15 +2,15 @@ In this tutorial we are going to use template matching to detect human 80S ribos
 
 ## Preparing the dataset and template
 
-The tutorial dataset can be downloaded from DataverseNL: https://doi.org/10.34894/TLGJCM. The tomograms were generated from a small subset of [EMPIAR-11751](https://www.ebi.ac.uk/empiar/EMPIAR-11751/). A quick overview of the preprocessing workflow: (1) MotionCor2 was used to correct the motion in raw movie frames, (2) ctfplotter from IMOD was used to estimate defocus values, (3) ctfphaseflip from IMOD was used to do strip-based phaseflipping, and (4) AreTomo was used to reconstructing weighted-back-projected tomograms with 5x5 local patches. Besides the tomograms (in MRC format), we provide for each tomogram a `.rawtlt` file with tilt angles, a `_dose.txt` file with accumulated dose per frame, and a `.defocus` file with per tilt defocus values.
+The tutorial dataset can be downloaded from DataverseNL: https://doi.org/10.34894/TLGJCM. The tomograms were generated from a small subset of [EMPIAR-11751](https://www.ebi.ac.uk/empiar/EMPIAR-11751/). A quick overview of the preprocessing workflow: (1) MotionCor2 was used to correct the motion in raw movie frames, (2) ctfplotter from IMOD was used to estimate defocus values, (3) ctfphaseflip from IMOD was used to do strip-based phaseflipping, and (4) AreTomo was used for reconstructing tomograms (weighted-back-projection) with 5x5 local patch alignment. Besides the tomograms (in MRC format), we provide for each tomogram a `.rawtlt` file with tilt angles, a `_dose.txt` file with accumulated dose per frame, and a `.defocus` file with per tilt defocus values.
 
-We will use a PDB model of the human 80S ribosome for this tutorial, [6qzp](https://www.rcsb.org/structure/6QZP). To prepare the structure, first download the `.cif` file from the PDB. Then, the structure can be opened in ChimeraX and with the following command in the ChimeraX command line, a simple electrostatic potential model of the 60S large ribosomal subunit can be generated: 
+We will initially use a cryo-EM reconstruction of the human 80S ribosome, which you will need to download from the EMDB: https://www.emdataresource.org/EMD-2938.
+
+Secondly, we will use a PDB model of the human 80S ribosome, [6qzp](https://www.rcsb.org/structure/6QZP). To prepare the structure, first download the `.cif` file from the PDB. Then, the structure can be opened in ChimeraX and with the following command in the ChimeraX command line, a simple electrostatic potential model of the 60S large ribosomal subunit can be generated: 
 
 ```molmap #1/L? 5 gridSpacing 1.724```.
 
-This means we sample the map on a 1.724A grid (which corresponds to the tilt-series of this dataset) and at a resolution of 5A. `#1/L?` selects only chains starting with L from loaded model 1. Afterwards save the generated potential as an .mrc file, for example `6qzp_60S.mrc`.
-
-Secondly, you need to download a map from the EMDB for a full cryo-EM map of the ribosome: https://www.emdataresource.org/EMD-2938.
+This means we sample the map on a 1.724A grid (which corresponds to the tilt-series' pixel size of this dataset) and at a resolution of 5A. `#1/L?` selects only chains starting with L from loaded model 1, i.e. chains that belong to the large subunit. Afterwards save the generated potential as an .mrc file: `6qzp_60S.mrc`.
 
 Finally, we assume the following folder structure for this tutorial, with the current working directory `tm_tutorial` :
 
@@ -37,7 +37,7 @@ This section corresponds to the base method where the template is prepared by co
 
 ## Preparing the template and mask
 
-Now we can generate a template for the template matching run:
+Let's generate a template for the template matching run:
 
 ```
 pytom_create_template.py \
@@ -56,7 +56,7 @@ pytom_create_template.py \
  -b 80
 ```
 
-The `--ctf-correction` option convolutes the template with a single 3D-CTF with the specified defocus to roughly match the appearance of the particles in the tomograms. Even though each tilt-series will have different defocus values, for full ribosomes this is usually sufficient. The `--flip-phase` option takes the `absolute()` of the CTF before applying it. This is because the tomograms have been CTF-corrected which is done through phase-flipping. Since the `absolute()` operation makes all the values positive and our input map is white, we get back a white template. However, phase-flipping in IMOD does not invert the contrast to white, so finally the `--invert` flag needs to be set to make the template black.
+The `--ctf-correction` option convolutes the template with a single 3D-CTF with the specified defocus to roughly match the appearance of the particles in the tomograms. Even though each tilt-series will have different defocus values, for full ribosomes this is usually sufficient. The `--flip-phase` option takes the `absolute()` of the CTF before applying it. This is because the tomograms have been CTF-corrected which is done through phase-flipping. Since the `absolute()` operation makes all the values positive and our input map is white, we get back a white template. However, the tomograms of the dataset have black contrast (veryify by opening a tomogram), so finally the `--invert` flag needs to be set to make the template black.
 
 Secondly, we need a mask with the same box size as the template and a radius that fully encompasses our ribosome structure. The diameter of a ribosome is roughly 300A, which means we need at least (300A / 13.79A =) 22 pixels to cover the ribosome. With some overhang we extend it to 24 pixels diameter, and therefore set the mask radius (`--radius`) to 12 pixels. The mask will also need a smooth fall-off to prevent aliasing artifacts, which we set with `--sigma`:
 
@@ -65,11 +65,17 @@ pytom_create_mask.py \
  -b 80 \
  -o templates/mask.mrc \
  --voxel-size 13.79 \
- -r 12 \
- -s 1
+ --radius 12 \
+ --sigma 1
 ```
 
 The `--voxel-size` is not really required for the mask, but in case you want to open the mask and template in ChimeraX (or napari) they are automatically scaled to the right size. If you have ChimeraX/napari/3dmod available its anyway a good idea to open the mask and template at this point to get a feel for the data. The mask should always be 1 in the center and 0 outside with a smooth fall-off. The template should have contrast matching your tomogram (i.e. black if the tomogram has black objects, and white vice versa).
+
+| Template and mask slice |
+| ---- |
+| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/8eb5593f-49d9-4541-a4cb-452be67bacd9" width="400"> |
+
+*Note: there are some interpolation artifacts in the image from centering, but those will get masked out.
 
 ## Running template matching
 
