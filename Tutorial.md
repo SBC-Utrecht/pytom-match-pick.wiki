@@ -199,7 +199,7 @@ pytom_estimate_roc.py \
 | ---- |
 | <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/3f29390a-41fd-4a5d-8710-6d82a08fab54" width="800"> |
 
-The loss of quality is also visible in the ROC curve. Even though the reported quality is still quite good (RUC), it is clear that the curve fit is not proper. This is due to the three mixed distributions that now appear: the left-most correctly fitted background noise (blue curve), the middle peak is from 60S subunits and the right-most peak from gold markers. The particle of interest and gold markers are both fitted with as true positives (orange curve).
+The loss of quality is mainly visible from the gaussian fit (left plot). Even though the reported quality is still quite good (RUC), it is clear that the curve fit is not proper. This is due to the three mixed distributions that now appear: the left-most correctly fitted background noise (blue curve), the middle peak is from 60S subunits and the right-most peak from gold markers. The particle of interest and gold markers are both fitted as true positives (orange curve).
 
 Sadly, gold markers (but also carbon film, and ice) can quite often interfer with template matching because of their high scattering potential leading to edges with very high signal-to-noise ratio (SNR). One way of dealing with this, is gold marker removal for which their are tools in IMOD, and also deep-learning based tools (e.g. [fidder](https://teamtomo.org/fidder/)), that remove gold markers on the tilt-image level before tomographic reconstruction. Alternatively, in the final part of this tutorial (see below) we will try to optimize the template matching by using a more advanced weighting scheme for tilt-series. 
 
