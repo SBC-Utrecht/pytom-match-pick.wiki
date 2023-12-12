@@ -280,7 +280,7 @@ To improve the results even further, the angular sampling needs to be increased.
 
 <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/467171b9-0466-4ba2-8251-feae543c28dc" width="800">
 
-The fit does not seem ideal, but it is hard to estimate with the number of particles in the sample. It is possible to force the fitting of the particle distribution by providing a histogram index for the peak of the gaussias, as such:
+The fit does not seem ideal, but it is hard to estimate with the number of particles in the sample. It is possible to force the fitting of the particle distribution by providing a histogram index for the peak of the gaussian:
 
 ```
 pytom_estimate_roc.py \
@@ -293,7 +293,7 @@ pytom_estimate_roc.py \
  --force-peak
 ```
 
-Here, `--gaussian-peak` is an index into the histogram bins and serves as an initial estimate for the particle gaussian. As we specify 16 bins, this points to the 7th bin (from the left) of the histogram. The flag `--force-peak` actually tells the script to take the specified peak index as the mean of that gaussian without any flexibility. The result looks as follows, which is arguably a better fit:
+Here, `--gaussian-peak` is an index into the histogram bins and serves as an initial estimate for the particle gaussian. As we specify 16 bins, this points to the 7th bin (from the left) of the histogram. The flag `--force-peak` actually tells the script to take the specified peak index as the mean of that gaussian without any flexibility. The result looks as follows, which is arguably a better fit (although the sigma of the gaussian seems to wide):
 
 <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/66501b84-96c1-4a46-803c-896fae8acd1a" width="800">
 
