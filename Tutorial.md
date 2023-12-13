@@ -73,7 +73,7 @@ The `--voxel-size` is not really required for the mask, but in case you want to 
 
 | Template and mask slice |
 | ---- |
-| <img src="images/template_mask_and_slice.png" width="400"> |
+| <img src="images/0_template_mask.png" width="400"> |
 
 *Note: there are some interpolation artifacts in the image from centering, but those fall outside the mask radius. It is also possible to turn off centering (`--center` in `pytom_create_template.py`) if the input is already well centered.
 
@@ -100,7 +100,7 @@ To visualize the results it can be very informative to open the tomogram and sco
 
 | Slice 69 of `dataset/tomo200528_100.mrc` and `results_80S/tomo200528_100_scores.mrc` (in Napari) |
 | ---- |
-| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/cc5ba624-9a9d-48d6-a886-ea5c8b866888" width="800"> |
+| <img src="images/1_tomo200528_100_slice69_comb.png" width="800"> |
 
 Then we calculate the receiver operator curve (ROC) to estimate true positives using:
 
@@ -117,7 +117,7 @@ This will automatically write a file to the folder where the job file is located
 
 | ROC curve (`tutorial_80S/tomo200528_100_roc.svg`) |
 | ---- |
-| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/7f745ca2-d9a4-40f7-adfb-a8c96fd0906b" width="800"> |
+| <img src="images/1_tomo200528_100_roc_80S.svg" width="800"> |
 
 In this case the result is quite good: the Rectangle Under the Curve (RUC) is around 0.9 (1 is optimal). Also the fit of the gaussians seems very appropriate for the histogram, so we can use the estimated cut-off value (`0.194`) to extract particle coordinates and rotations into a STAR file: 
 
@@ -180,7 +180,7 @@ Again, the slice and score map can be visualized in Napari:
 
 | Slice 69 of `dataset/tomo200528_100.mrc` and `results_simple/tomo200528_100_scores.mrc` (in Napari) |
 | ---- |
-| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/8629dffe-2296-46f7-98a9-65ce3477a387" width="800"> |
+| <img src="images/2_tomo200528_100_slice69_simple.png" width="800"> |
 
 Matching only with the 60S subunit greatly reduces the peak height at the actual ribosome locations. Instead gold markers now start correlating heavily with the template and get higher values than the particles of interest. The reason is two-fold: (1) the size of the template has become smaller and (2) the switch from an EM-map to a PDB based model usually reduces correlation. The second point (2) can be caused by the electrostatic potential modelling with the simplistic molmap, which does not consider atom number and solvent embedding, but also because EM-maps might contain some additional heterogeneous densities.
 
@@ -197,7 +197,7 @@ pytom_estimate_roc.py \
 
 | ROC curve (`tutorial_simple/tomo200528_100_roc.svg`) |
 | ---- |
-| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/3f29390a-41fd-4a5d-8710-6d82a08fab54" width="800"> |
+| <img src="images/2_tomo200528_100_roc_simple.svg" width="800"> |
 
 The loss of quality is mainly visible from the gaussian fit (left plot). Even though the reported quality is still quite good (RUC), it is clear that the curve fit is not proper. This is due to the three mixed distributions that now appear: the left-most correctly fitted background noise (blue curve), the middle peak is from 60S subunits and the right-most peak from gold markers. The particle of interest and gold markers are both fitted as true positives (orange curve).
 
@@ -259,7 +259,7 @@ Again, visualization in Napari:
 
 | Slice 69 of `dataset/tomo200528_100.mrc` and `results_full/tomo200528_100_scores.mrc` (in Napari) |
 | ---- |
-| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/bd7a3673-a1d5-40f1-beb5-2544ffdbb8ef" width="800"> |
+| <img src="images/3_tomo200528_100_slice69_full.png" width="800"> |
 
 The peaks are now much sharper compared to the score-map of part 1 of this tutorial, i.e. only occupying single pixels. This is mainly due to the spectrum whitening. Importantly, the correlations with the gold markers are now much lower than in part 2 and mostly drop below the correlation of the 60S subunits. 
 
@@ -276,7 +276,7 @@ pytom_estimate_roc.py \
 
 | ROC curve (`tutorial_full/tomo200528_100_roc.svg`) |
 | ---- |
-| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/b43e7c32-7b10-4626-bbf5-de8576ab1487" width="800"> |
+| <img src="images/3_tomo200528_100_roc_full.svg" width="800"> |
 
 From the ROC curve it now also seems that we get a cleaner estimate of the 60S subunits in the sample, with less gold marker interference the fit is much better.
 
@@ -286,7 +286,7 @@ To improve the results even further, the angular sampling needs to be increased.
 
 | ROC curve 3° sampling |
 | ---- |
-| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/467171b9-0466-4ba2-8251-feae543c28dc" width="800"> |
+| <img src="images/4_tomo200528_100_roc_ultra.svg" width="800"> |
 
 The fit does not seem ideal, but it is hard to estimate with the number of particles in the sample. It is possible to force the fitting of the particle distribution by providing a histogram index for the peak of the gaussian:
 
@@ -305,7 +305,7 @@ Here, `--gaussian-peak` is an index into the histogram bins and serves as an ini
 
 | ROC curve 3° sampling (forced) |
 | ---- |
-| <img src="https://github.com/SBC-Utrecht/pytom-template-matching-gpu/assets/58044494/66501b84-96c1-4a46-803c-896fae8acd1a" width="800"> |
+| <img src="images/5_tomo200528_100_roc_ultra_forced.svg" width="800"> |
 
 # Conclusion
 
