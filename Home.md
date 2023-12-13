@@ -2,4 +2,5 @@ Welcome to the pytom-template-matching-gpu wiki! This python package is a lightw
 
 All the pages of this wiki can be accessed via the sidebar. It currently contains documentation about:
 * [Usage](Usage)
+* [Tutorial](Tutorial)
 * [Timings](Timings)
