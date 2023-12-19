@@ -12,6 +12,9 @@ Resulting STAR files have three colums with extraction statistics (`LCCmax`, `Cu
 
 STAR files written out by the template matching module will have column headers starting with `_ptm`, for example the `MicrographName` column has the format `_ptmMicrographName`. Some software relies on the header names starting with `_rln` (Warp for example). One can simply update the header by running the following command `sed -i 's/_ptm/_rln' SOME_FILE.star`. 
 
+The Euler angles that are written out follow the same convention as RELION and Warp, i.e. _ptmAngleRot, _ptmAngleTilt, _ptmAnglePsi are intrinsic clockwise ZYZ Euler angles. Hence they can be directly used for subtomogram averaging in RELION. See here for more info: [https://www.ccpem.ac.uk/user_help/rotation_conventions.php](https://www.ccpem.ac.uk/user_help/rotation_conventions.php).
+
+
 ### Usage
 
 
