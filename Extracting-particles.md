@@ -10,7 +10,7 @@ The particle extraction has been updated to use the formula in [Rickgauer et al.
 
 Resulting STAR files have three colums with extraction statistics (`LCCmax`, `CutOff`, `SearchStd`). Dividing the `LCCmax` and the `CutOff` by the `SearchStd`, will express them as a number of $\sigma$ or 3D SNR, similar to [Rickgauer et al. (2017)](https://doi.org/10.7554/eLife.25648) and [Cruz-Leon et al. (2023)](https://doi.org/10.1101/2023.09.05.556310).
 
-STAR files written out by the template matching module will have column headers starting with `_ptm`, for example the `MicrographName` column has the format `_ptmMicrographName`. Some software relies on the header names starting with `_rln` (Warp for example). One can simply update the header by running the following command `sed -i 's/_ptm/_rln' SOME_FILE.star`. 
+STAR files written out by the template matching module will have column headers starting with `_ptm`, for example the `MicrographName` column has the format `_ptmMicrographName`. Some software relies on the header names starting with `_rln` (Warp for example). One can simply update the header by running the following command `sed -i 's/_ptm/_rln/' SOME_FILE.star`. 
 
 The Euler angles that are written out follow the same convention as RELION and Warp, i.e. `ptmAngleRot`, `ptmAngleTilt`, `ptmAnglePsi` are intrinsic clockwise ZYZ Euler angles. Hence they can be directly used for subtomogram averaging in RELION. See here for more info: [https://www.ccpem.ac.uk/user_help/rotation_conventions.php](https://www.ccpem.ac.uk/user_help/rotation_conventions.php).
 
