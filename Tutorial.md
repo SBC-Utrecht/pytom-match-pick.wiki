@@ -106,30 +106,30 @@ Then we calculate the receiver operator curve (ROC) to estimate true positives u
 
 ```
 pytom_estimate_roc.py \
- -j tutorial_80S/tomo200528_100_job.json \
+ -j results_80S/tomo200528_100_job.json \
  -n 800 \
  -r 8 \
  --bins 16 \
- --crop-plot  > tutorial_80S/tomo200528_100_roc.log
+ --crop-plot  > results_80S/tomo200528_100_roc.log
 ```
 
-This will automatically write a file to the folder where the job file is located (`tomo200528_100_roc.svg`). Additionally, here the terminal output is also written to the file `tutorial_80S/tomo200528_100_roc.log` as it contains some info on the estimated number of particles in the sample. Catting the log file in the terminal (`cat tutorial_80S/tomo200528_100_roc.log`), the estimated number of total true positives is approx. 180 ribosomes.
+This will automatically write a file to the folder where the job file is located (`tomo200528_100_roc.svg`). Additionally, here the terminal output is also written to the file `results_80S/tomo200528_100_roc.log` as it contains some info on the estimated number of particles in the sample. Catting the log file in the terminal (`cat results_80S/tomo200528_100_roc.log`), the estimated number of total true positives is approx. 180 ribosomes.
 
-| ROC curve (`tutorial_80S/tomo200528_100_roc.svg`) |
+| ROC curve (`results_80S/tomo200528_100_roc.svg`) |
 | ---- |
 | <img src="images/1_tomo200528_100_roc_80S.svg" width="800"> |
 
 In this case the result is quite good: the Rectangle Under the Curve (RUC) is around 0.9 (1 is optimal). Also the fit of the gaussians seems very appropriate for the histogram, so we can use the estimated cut-off value (`0.194`) to extract particle coordinates and rotations into a STAR file: 
 
 ```
-pytom_extract_candidates.py -j tutorial_80S/tomo200528_100_job.json -n 300 -r 8 -c 0.194
+pytom_extract_candidates.py -j results_80S/tomo200528_100_job.json -n 300 -r 8 -c 0.194
 ```
 
-This will extract ~160 particles and save their annotations to the file `tutorial_80S/tomo200528_100_particles.star`.
+This will extract ~160 particles and save their annotations to the file `results_80S/tomo200528_100_particles.star`.
 
 Alternatively, `pytom_extract_candidates.py` also has a default extraction cut-off estimation that can work well. Run the command without the `-c` parameter:
 
-`pytom_extract_candidates.py -j tutorial_80S/tomo200528_100_job.json -n 300 -r 8`
+`pytom_extract_candidates.py -j results_80S/tomo200528_100_job.json -n 300 -r 8`
 
 It produces a very similar result: the script prints the estimated cut-off to the terminal (`0.197`) (very similar to the ROC estimated cut-off) and it also extracts ~160 particles. (Take care: the previous STAR file is overwritten.)
 
@@ -188,14 +188,14 @@ The ROC curve is now estimated with:
 
 ```
 pytom_estimate_roc.py \
- -j tutorial_simple/tomo200528_100_job.json \
+ -j results_simple/tomo200528_100_job.json \
  -n 800 \
  -r 8 \
  --bins 16 \
- --crop-plot  > tutorial_simple/tomo200528_100_roc.log
+ --crop-plot  > results_simple/tomo200528_100_roc.log
 ```
 
-| ROC curve (`tutorial_simple/tomo200528_100_roc.svg`) |
+| ROC curve (`results_simple/tomo200528_100_roc.svg`) |
 | ---- |
 | <img src="images/2_tomo200528_100_roc_simple.svg" width="800"> |
 
@@ -267,14 +267,14 @@ ROC curve estimation:
 
 ```
 pytom_estimate_roc.py \
- -j tutorial_full/tomo200528_100_job.json \
+ -j results_full/tomo200528_100_job.json \
  -n 800 \
  -r 8 \
  --bins 16 \
- --crop-plot  > tutorial_full/tomo200528_100_roc.log
+ --crop-plot  > results_full/tomo200528_100_roc.log
 ```
 
-| ROC curve (`tutorial_full/tomo200528_100_roc.svg`) |
+| ROC curve (`results_full/tomo200528_100_roc.svg`) |
 | ---- |
 | <img src="images/3_tomo200528_100_roc_full.svg" width="800"> |
 
@@ -282,7 +282,7 @@ From the ROC curve it now also seems that we get a cleaner estimate of the 60S s
 
 ## Increasing the angular sampling
 
-To improve the results even further, the angular sampling needs to be increased. For part 2 and part 3 of this tutorial, we removed the low-pass filter. This means template matching is now including resolution up to 1 / 27.58 $A^{-1}$ (i.e. 2 * pixel_size), which changes the required angular sampling to 5°. Running the template matching command from part 3 with `--angular-sampling 3.00` is the only available setting to have at least a 5° increment (the sampling distributions are precalculated). This is at the cost of a ~10x longer runtime. For us it took one hour on 4 GPU's (GTX 1080Ti). The ROC curve from this update looks as follows (`pytom_estimate_roc.py  -j tutorial_ultra/tomo200528_100_job.json  -n 800  -r 8  --bins 16  --crop-plot`):
+To improve the results even further, the angular sampling needs to be increased. For part 2 and part 3 of this tutorial, we removed the low-pass filter. This means template matching is now including resolution up to 1 / 27.58 $A^{-1}$ (i.e. 2 * pixel_size), which changes the required angular sampling to 5°. Running the template matching command from part 3 with `--angular-sampling 3.00` is the only available setting to have at least a 5° increment (the sampling distributions are precalculated). This is at the cost of a ~10x longer runtime. For us it took one hour on 4 GPU's (GTX 1080Ti). The ROC curve from this update looks as follows (`pytom_estimate_roc.py  -j results_ultra/tomo200528_100_job.json  -n 800  -r 8  --bins 16  --crop-plot`):
 
 | ROC curve 3° sampling |
 | ---- |
@@ -292,7 +292,7 @@ The fit does not seem ideal, but it is hard to estimate with the number of parti
 
 ```
 pytom_estimate_roc.py \
- -j tutorial_ultra/tomo200528_100_job.json \
+ -j results_ultra/tomo200528_100_job.json \
  -n 800 \
  -r 8 \
  --bins 16 \
