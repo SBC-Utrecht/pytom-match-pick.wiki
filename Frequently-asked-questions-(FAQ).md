@@ -1,4 +1,4 @@
-## Help! Pesky gold beads are in the way! How to deal with them?
+## How to deal with gold beads?
 
 Gold beads (and other artifacts) can often interfer in template matching due to their high electron scattering potential. The easiest way to deal with them is by removing them on the micrograph level prior to reconstruction. The following IMOD commands can do the trick:
 
