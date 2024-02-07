@@ -8,3 +8,4 @@
   * [Particle handedness](particle-handedness)
 * [Timings](Timings)
 * [FAQ](frequently-asked-questions-(faq))
+  * [Help! Gold beads are in the way](https://github.com/SBC-Utrecht/pytom-template-matching-gpu/wiki/Frequently-asked-questions-(FAQ)#help-pesky-gold-beads-are-in-the-way-how-to-deal-with-them)
