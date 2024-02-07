@@ -9,3 +9,4 @@
 * [Timings](Timings)
 * [FAQ](frequently-asked-questions-(faq))
   * [Help! Gold beads are in the way](https://github.com/SBC-Utrecht/pytom-template-matching-gpu/wiki/Frequently-asked-questions-(FAQ)#help-pesky-gold-beads-are-in-the-way-how-to-deal-with-them)
+  * [Template box size](https://github.com/SBC-Utrecht/pytom-template-matching-gpu/wiki/Frequently-asked-questions-(FAQ)#what-template-box-size-should-i-use)
