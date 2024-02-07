@@ -7,4 +7,4 @@
   * [Merging annotations](merging-annotations)
   * [Particle handedness](particle-handedness)
 * [Timings](Timings)
-* [FAQ](Frequently asked questions (FAQ))
+* [FAQ](frequently-asked-questions-(faq))
