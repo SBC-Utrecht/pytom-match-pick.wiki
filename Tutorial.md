@@ -31,6 +31,14 @@ tm_tutorial/
 +- results_full/
 ```
 
+### Tomogram voxel size fix
+
+I made the mistake to not annotate the pixel size in the tomograms correctly (thanks to @jinxsfe for pointing this out!). With the following command you can easily fix the pixel size headers:
+
+```
+for x in dataset/*.mrc; do python -c "import mrcfile; mrc = mrcfile.mmap('$x', 'r+'); mrc.voxel_size = 13.79"; done
+```
+
 # Part 1: Matching the 80S ribosome with a binary wedge and simple CTF
 
 This section corresponds to the base method where the template is prepared by convolution with a single CTF and is adjusted with a binary wedge during the template matching run.
