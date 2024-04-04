@@ -4,4 +4,5 @@ All the pages of this wiki can be accessed via the sidebar. It currently contain
 * [Tutorial](Tutorial)
 * [Usage](Usage)
 * [Timings](Timings)
+* [For devs](Developers)
 * [FAQ](frequently-asked-questions-(faq))
