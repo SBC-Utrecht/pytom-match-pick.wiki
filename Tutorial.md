@@ -168,7 +168,16 @@ pytom_create_template.py \
  -b 80
 ```
 
-The mask can be left identical to the first part, i.e. `templates/mask.mrc`.
+For the mask the radius is slightly reduced to constrain it around the 60S subunit:
+
+```
+pytom_create_mask.py \
+ -b 80 \
+ -o templates/mask_60S.mrc \
+ --voxel-size 13.79 \
+ --radius 10 \
+ --sigma 1
+```
 
 ## Running template matching
 
@@ -177,7 +186,7 @@ Template matching is run for the 60S subunit, where the low-pass filter is now r
 ```
 pytom_match_template.py \
  -t templates/60S_ctf.mrc \
- -m templates/mask.mrc \
+ -m templates/mask_60S.mrc \
  -v dataset/tomo200528_100.mrc \
  -d results_simple/ \
  -a dataset/tomo200528_100.rawtlt \
@@ -240,7 +249,7 @@ pytom_create_template.py \
  --invert
 ```
 
-For the mask we use the same one we made before, i.e. `template/mask.mrc`.
+For the mask we use the same one we made before, i.e. `templates/mask_60S.mrc`.
 
 ## Running matching
 
@@ -249,7 +258,7 @@ The full command for this part is:
 ```
 pytom_match_template.py \
  -t templates/60S.mrc \
- -m templates/mask.mrc \
+ -m templates/mask_60S.mrc \
  -v dataset/tomo200528_100.mrc \
  -d results_full/ \
  -a dataset/tomo200528_100.rawtlt \
