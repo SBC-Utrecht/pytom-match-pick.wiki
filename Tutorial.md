@@ -175,7 +175,7 @@ The mask can be left identical to the first part, i.e. `templates/mask.mrc`.
 Template matching is run for the 60S subunit, where the low-pass filter is now removed to include more high-resolution information in the template matching. This also introduces more bias, but is needed for these smaller complexes. It can also easily be checked if the results are biased by testing whether the small subunit appears in subtomogram averages.
 
 ```
-pytom_match_template.py \ 
+pytom_match_template.py \
  -t templates/60S_ctf.mrc \
  -m templates/mask.mrc \
  -v dataset/tomo200528_100.mrc \
