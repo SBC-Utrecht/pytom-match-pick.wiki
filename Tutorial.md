@@ -33,7 +33,7 @@ tm_tutorial/
 
 ### Tomogram voxel size fix
 
-I made the mistake to not annotate the pixel size in the tomograms correctly (thanks to @jinxsfe for pointing this out!). With the following command you can easily fix the pixel size headers:
+I made the mistake to not annotate the voxel size in the tomograms correctly (thanks to @jinxsfe for pointing this out!). Please run the following command to fix the voxel size in the MRC headers:
 
 ```
 for x in dataset/*.mrc; do python -c "import mrcfile; mrc = mrcfile.mmap('$x', 'r+'); mrc.voxel_size = 13.79"; done
