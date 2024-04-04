@@ -73,7 +73,7 @@ pytom_create_mask.py \
  -b 80 \
  -o templates/mask.mrc \
  --voxel-size 13.79 \
- --radius 11 \
+ --radius 12 \
  --sigma 1
 ```
 
