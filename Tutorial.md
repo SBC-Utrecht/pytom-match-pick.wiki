@@ -75,7 +75,7 @@ The `--voxel-size` is not really required for the mask, but in case you want to 
 | ---- |
 | <img src="images/0_template_mask.png" width="400"> |
 
-*Note: there are some interpolation artifacts in the image from centering, but those fall outside the mask radius. It is also possible to turn off centering (`--center` in `pytom_create_template.py`) if the input is already well centered.
+The large template and mask box sizes might seem surprising, but they are needed for proper weighting during template matching. Similar to large box size during downstream high-resolution averaging, the overhang here also provides better sampling of weighting functions in Fourier space. The larger size increases the number of sampling points for CTFs and tomographic point spread functions.
 
 ## Running template matching
 
