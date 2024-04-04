@@ -99,10 +99,12 @@ pytom_match_template.py \
  --angular-search 7.00 \
  --voxel-size 13.79 \
  --low-pass 40 \
- -g 0 1 2 3
+ -g 0
 ```
 
-A low-pass filter of 40A is set to prevent bias. Then, the angular search is calculated from the Crowther criterion using a diameter $d$ of 300A and a $r_{max}$ of 1/40 ${A^{-1}}$ (due to the low-pass filter), which results in a roughly 7° increment ([see this wiki page for more info on the required sampling](https://github.com/SBC-Utrecht/pytom-template-matching-gpu/wiki/template-matching)). Here, the program was started on the system GPU's with indexes 0, 1, 2 and 3. This will automatically distribute the angular search over multiple graphics cards. You might need to change this to `-g 0` if you are running on a workstation with a single GPU.
+A low-pass filter of 40A is set to prevent bias. Then, the angular search is calculated from the Crowther criterion using a diameter $d$ of 300A and a $r_{max}$ of 1/40 ${A^{-1}}$ (due to the low-pass filter), which results in a roughly 7° increment ([see this wiki page for more info on the required sampling](https://github.com/SBC-Utrecht/pytom-template-matching-gpu/wiki/template-matching)). Here, the program was started on the system GPU with index 0. If you have more GPU's available for the tutorial you can simply add them and pytom-match-pick will automatically distribute the angular search, e.g. `-g 0 1 2 3` will run on the first 4 GPU's in the system.
+
+
 
 To visualize the results it can be very informative to open the tomogram and score map side-by-side in Napari. Which should look like this:
 
@@ -181,7 +183,7 @@ pytom_match_template.py \
  -a dataset/tomo200528_100.rawtlt \
  --angular-search 7.00 \
  --voxel-size 13.79 \
- -g 0 1 2 3
+ -g 0
 ```
 
 Again, the slice and score map can be visualized in Napari:
@@ -260,7 +262,7 @@ pytom_match_template.py \
  --spherical-abberation 2.7 \
  --voltage 200 \
  --spectral-whitening \
- -g 0 1 2 3
+ -g 0
 ```
 
 Again, visualization in Napari:
