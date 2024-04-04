@@ -65,7 +65,7 @@ pytom_create_mask.py \
  -b 80 \
  -o templates/mask.mrc \
  --voxel-size 13.79 \
- --radius 12 \
+ --radius 11 \
  --sigma 1
 ```
 
@@ -82,7 +82,7 @@ The `--voxel-size` is not really required for the mask, but in case you want to 
 The template matching for the 80S ribosome can be started as follows:
 
 ```
-pytom_match_template.py \ 
+pytom_match_template.py \
  -t templates/80S_ctf.mrc \
  -m templates/mask.mrc \
  -v dataset/tomo200528_100.mrc \
