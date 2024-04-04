@@ -1,6 +1,6 @@
-Star files written out by pytom-match-pick should be easily integratable with other software as it follows RELION star files exactly. Only difference are three column headers with extraction statistics, which are important to maintain from annotations.
+Star files written out by pytom-match-pick should be easily integratable with other software as it follows RELION star file conventions. The only difference are three column headers with extraction statistics, which are important to maintain for annotations.
 
-The exact headers is this:
+The exact header is:
 
 ```
 # Created by the starfile Python package (version x.x.x) at xx:xx:xx on xx/xx/xxxx
