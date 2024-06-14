@@ -10,7 +10,7 @@ Secondly, we will use a PDB model of the human 80S ribosome, [6qzp](https://www.
 
 ```molmap #1/L? 5 gridSpacing 1.724```.
 
-This means we sample the map on a 1.724A grid (which corresponds to the tilt-series' pixel size of this dataset) and at a resolution of 5A. `#1/L?` selects only chains starting with L from loaded model 1, i.e. chains that belong to the large subunit. Afterwards save the generated potential as an .mrc file: `6qzp_60S.mrc`.
+This means we sample the map on a 1.724A grid (which corresponds to the tilt-series' pixel size of this dataset) and at a resolution of 5A. `#1/L?` selects only chains starting with L from loaded model 1, i.e. chains that belong to the large subunit. Afterwards save the generated potential as an .mrc file: `6qzp_60S.mrc`. (It can also be downloaded [[here|data/6qzp_60S.mrc]])
 
 Finally, we assume the following folder structure for this tutorial, with the current working directory `tm_tutorial` :
 
