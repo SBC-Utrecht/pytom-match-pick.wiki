@@ -27,8 +27,7 @@ tm_tutorial/
 ¦  +- 6qzp_60S.mrc
 ¦  +- emd_2938.mrc
 +- results_80S/
-+- results_simple/
-+- results_full/
++- results_60S/
 ```
 
 ### Tomogram voxel size fix
@@ -141,7 +140,7 @@ Alternatively, `pytom_extract_candidates.py` also has a default extraction cut-o
 
 It produces a very similar result: the script prints the estimated cut-off to the terminal (`0.197`) (very similar to the ROC estimated cut-off) and it also extracts ~160 particles. (Take care: the previous STAR file is overwritten.)
 
-# Part 2: Matching the 60S ribosomal subunit with a binary wedge and simple CTF
+# Part 2: Matching the 60S ribosomal subunit with a tilt-weighted PSF
 
 Now, let's apply the same base method using only the 60S subunit.
 
@@ -173,33 +172,44 @@ pytom_create_mask.py \
 
 ## Running template matching
 
-Template matching is run for the 60S subunit, where the low-pass filter is now removed to include more high-resolution information in the template matching. This also introduces more bias, but is needed for these smaller complexes. It can also easily be checked if the results are biased by testing whether the small subunit appears in subtomogram averages.
+Template matching is run for the 60S subunit, where the low-pass filter is now set 
+to 35A to include more high-resolution information in the template matching. This 
+results in an angular sampling ~6.5 degrees. We 
+could also entirely remove it, but this would increase the sampling to 5.3 degrees 
+which is less feasible for the tutorial. This potentially introduces more bias, 
+however: with only the large subunit as a reference we can always test for detection 
+of the small subunit in subtomogram averages.
+
+The tilt-weighted PSF is also used here with the flag `--per-tilt-weighting` and by 
+providing an IMOD-style defocus file (.defocus) and a text file dose accumulation. 
+Furthermore, we run with `--random-phase-correction` to flatten the background noise 
+using the method introduced by STOPGAP.
 
 ```
 pytom_match_template.py \
- -t templates/60S_ctf.mrc \
+ -t templates/60S.mrc \
  -m templates/mask_60S.mrc \
  -v dataset/tomo200528_100.mrc \
- -d results_simple/ \ 
+ -d results_60S/ \
  --particle-diameter 300 \
  -a dataset/tomo200528_100.rawtlt \
  --per-tilt-weighting \
- --low-pass 40 \
+ --low-pass 35 \
  --defocus dataset/tomo200528_100.defocus \
  --amplitude 0.08 \
  --spherical 2.7 \
  --voltage 200 \
  --tomogram-ctf-model phase-flip \
  --dose-accumulation dataset/tomo200528_100_dose.txt \
- --phase-randomization \
+ --random-phase \
  -g 0
 ```
 
 Again, the slice and score map can be visualized in Napari:
 
-| Slice 69 of `dataset/tomo200528_100.mrc` and `results_simple/tomo200528_100_scores.mrc` (in Napari) |
-| ---- |
-| <img src="images/2_tomo200528_100_slice69_simple.png" width="800"> |
+| Slice 69 of `dataset/tomo200528_100.mrc` and `results_60S/tomo200528_100_scores.mrc` (in Napari) |
+|--------------------------------------------------------------------------------------------------|
+| <img src="images/2_tomo200528_100_slice69_simple.png" width="800">                               |
 
 Matching only with the 60S subunit greatly reduces the peak height at the actual ribosome locations. Instead gold markers now start correlating heavily with the template and get higher values than the particles of interest. The reason is two-fold: (1) the size of the template has become smaller and (2) the switch from an EM-map to a PDB based model usually reduces correlation. The second point (2) can be caused by the electrostatic potential modelling with the simplistic molmap, which does not consider atom number and solvent embedding, but also because EM-maps might contain some additional heterogeneous densities.
 
@@ -207,125 +217,32 @@ The ROC curve is now estimated with:
 
 ```
 pytom_estimate_roc.py \
- -j results_simple/tomo200528_100_job.json \
+ -j results_60S/tomo200528_100_job.json \
  -n 800 \
  -r 8 \
  --bins 16 \
- --crop-plot  > results_simple/tomo200528_100_roc.log
+ --crop-plot  > results_60S/tomo200528_100_roc.log
 ```
 
-| ROC curve (`results_simple/tomo200528_100_roc.svg`) |
-| ---- |
+| ROC curve (`results_60S/tomo200528_100_roc.svg`)               |
+|----------------------------------------------------------------|
 | <img src="images/2_tomo200528_100_roc_simple.svg" width="800"> |
 
 The loss of quality is mainly visible from the gaussian fit (left plot). Even though the reported quality is still quite good (RUC), it is clear that the curve fit is not proper. This is due to the three mixed distributions that now appear: the left-most correctly fitted background noise (blue curve), the middle peak is from 60S subunits and the right-most peak from gold markers. The particle of interest and gold markers are both fitted as true positives (orange curve).
 
-Sadly, gold markers (but also carbon film, and ice) can quite often interfer with template matching because of their high scattering potential leading to edges with very high signal-to-noise ratio (SNR). One way of dealing with this, is gold marker removal for which their are tools in IMOD, and also deep-learning based tools (e.g. [fidder](https://teamtomo.org/fidder/)), that remove gold markers on the tilt-image level before tomographic reconstruction. Alternatively, in the final part of this tutorial (see below) we will try to optimize the template matching by using a more advanced weighting scheme for tilt-series. 
-
-# Part 3: Enabling per-tilt-weighting and the whitening filter
-
-This is an extended method, that requires some more user data but also gives better results. 
-
-Firstly, when you pass a .tlt/.rawtlt file for the tilt-angles in `pytom_match_template.py`, you can enable `--per-tilt-weighting`. 
-
-- only running with `--per-tilt-weighting` will create a fanned wedge where each tilt is scaled by `cos(tilt_angle)`
-- providing a dose accumulation file .txt file will apply an exposure dependent Gaussian to each tilt 
-- providing a .defocus (IMOD file) or a .txt file with defocus values will model a CTF per tilt image (**It's very important to not convolve the template with a CTF beforehand in this case!**)
-
-Secondly, we will also enable spectrum whitening here. For this we do not need to provide any additional data, and it can also be used when only modelling a binary wedge. It should sharpen the correlation peaks by downweighing the low spatial frequencies and focusing more strongly on the high spatial frequencies.
-
-## Preparing the template and mask
-
-The template is prepared before the template matching run by only scaling to the correct pixel size and adjusting to the correct contrast.
-
-```
-pytom_create_template.py \
- -i templates/6qzp_60S.mrc \
- -o templates/60S.mrc \
- --input-voxel-size 1.724 \
- --output-voxel-size-angstrom 13.79 \
- --center \
- -b 80 \
- --invert
-```
-
-For the mask we use the same one we made before, i.e. `templates/mask_60S.mrc`.
-
-## Running matching
-
-The full command for this part is:
-
-```
-pytom_match_template.py \
- -t templates/60S.mrc \
- -m templates/mask_60S.mrc \
- -v dataset/tomo200528_100.mrc \
- -d results_full/ \
- -a dataset/tomo200528_100.rawtlt \
- --angular-search 7.00 \
- --voxel-size 13.79 \
- --per-tilt-weighting \
- --dose-accumulation dataset/tomo200528_100_dose.txt \
- --defocus-file dataset/tomo200528_100.defocus \
- --amplitude-contrast 0.08 \
- --spherical-abberation 2.7 \
- --voltage 200 \
- --spectral-whitening \
- -g 0
-```
-
-Again, visualization in Napari:
-
-| Slice 69 of `dataset/tomo200528_100.mrc` and `results_full/tomo200528_100_scores.mrc` (in Napari) |
-| ---- |
-| <img src="images/3_tomo200528_100_slice69_full.png" width="800"> |
-
-The peaks are now much sharper compared to the score-map of part 1 of this tutorial, i.e. only occupying single pixels. This is mainly due to the spectrum whitening. Importantly, the correlations with the gold markers are now much lower than in part 2 and mostly drop below the correlation of the 60S subunits. 
-
-ROC curve estimation:
-
-```
-pytom_estimate_roc.py \
- -j results_full/tomo200528_100_job.json \
- -n 800 \
- -r 8 \
- --bins 16 \
- --crop-plot  > results_full/tomo200528_100_roc.log
-```
-
-| ROC curve (`results_full/tomo200528_100_roc.svg`) |
-| ---- |
-| <img src="images/3_tomo200528_100_roc_full.svg" width="800"> |
-
-From the ROC curve it now also seems that we get a cleaner estimate of the 60S subunits in the sample, with less gold marker interference the fit is much better.
+Sadly, gold markers (but also carbon film, and ice) can quite often interfere with 
+template matching because of their high scattering potential leading to edges with very high signal-to-noise ratio (SNR). One way of dealing with this, is gold marker removal for which their are tools in IMOD, and also deep-learning based tools (e.g. [fidder](https://teamtomo.org/fidder/)), that remove gold markers on the tilt-image level before tomographic reconstruction. 
 
 ## Increasing the angular sampling
 
-To improve the results even further, the angular sampling needs to be increased. For part 2 and part 3 of this tutorial, we removed the low-pass filter. This means template matching is now including resolution up to 1 / 27.58 $A^{-1}$ (i.e. 2 * pixel_size), which changes the required angular sampling to 5°. Running the template matching command from part 3 with `--angular-sampling 3.00` is the only available setting to have at least a 5° increment (the sampling distributions are precalculated). This is at the cost of a ~10x longer runtime. For us it took one hour on 4 GPU's (GTX 1080Ti). The ROC curve from this update looks as follows (`pytom_estimate_roc.py  -j results_ultra/tomo200528_100_job.json  -n 800  -r 8  --bins 16  --crop-plot`):
-
-| ROC curve 3° sampling |
-| ---- |
-| <img src="images/4_tomo200528_100_roc_ultra.svg" width="800"> |
-
-The fit does not seem ideal, but it is hard to estimate with the number of particles in the sample. It is possible to force the fitting of the particle distribution by providing a histogram index for the peak of the gaussian:
-
-```
-pytom_estimate_roc.py \
- -j results_ultra/tomo200528_100_job.json \
- -n 800 \
- -r 8 \
- --bins 16 \
- --crop-plot \
- --gaussian-peak 7 \
- --force-peak
-```
-
-Here, `--gaussian-peak` is an index into the histogram bins and serves as an initial estimate for the particle gaussian. As we specify 16 bins, this points to the 7th bin (from the left) of the histogram. The flag `--force-peak` actually tells the script to take the specified peak index as the mean of that gaussian without any flexibility. The result looks as follows, which is arguably a better fit (although the sigma of the gaussian seems to wide):
-
-| ROC curve 3° sampling (forced) |
-| ---- |
-| <img src="images/5_tomo200528_100_roc_ultra_forced.svg" width="800"> |
+To improve the results even further, the angular sampling needs to be increased. For 
+part 2 of this tutorial, we set the low-pass filter to 35 A. This means template 
+matching is now including resolution up to 1 / 35 $A^{-1}$, 
+which changes the required angular sampling to 6.5°. Running the template matching 
+command from part 2 without a low-pass filter increases the angular increment to 5.3°.
+This roughly doubles the runtime. For me, it takes 1h20m on one RTX3060. 
 
 # Conclusion
 
-We hope you enjoyed our tutorial on learning gpu-acculated template matching in cryo-ET! If you ran into any issues during the tutorial please let us know on our [github issues page](https://github.com/SBC-Utrecht/pytom-template-matching-gpu/issues). On this repository's [Discussions page](https://github.com/SBC-Utrecht/pytom-match-pick/discussions) you can also reach out with specific questions about running the software for your dataset, and find previous discussions.
+We hope you enjoyed our tutorial on GPU-acculated template matching in 
+cryo-ET! If you ran into any issues during the tutorial please let us know on our [github issues page](https://github.com/SBC-Utrecht/pytom-template-matching-gpu/issues). On this repository's [Discussions page](https://github.com/SBC-Utrecht/pytom-match-pick/discussions) you can also reach out with specific questions about running the software for your dataset, and find previous discussions.
