@@ -89,14 +89,14 @@ pytom_match_template.py \
  -m templates/mask.mrc \
  -v dataset/tomo200528_100.mrc \
  -d results_80S/ \
- -a dataset/tomo200528_100.rawtlt \
  --particle-diameter 300 \
- --voxel-size 13.79 \
+ -a dataset/tomo200528_100.rawtlt \
  --low-pass 40 \
  --defocus 3 \
  --amplitude 0.08 \
  --spherical 2.7 \
  --voltage 200 \
+ --tomogram-ctf-model phase-flip \
  -g 0
 ```
 
@@ -152,25 +152,19 @@ The 60S template can be generated with this command:
 ```
 pytom_create_template.py \
  -i templates/6qzp_60S.mrc \
- -o templates/60S_ctf.mrc \
- --input-voxel-size 1.724 \
- --output-voxel-size-angstrom 13.79 \
+ -o templates/60S.mrc \
+ --input-voxel 1.724 \
+ --output-voxel 13.79 \
  --center \
- --ctf-correction \
- -z 3 \
- -a 0.08 \
- -v 200 \
- --Cs 2.7 \
- --flip-phase \
  --invert \
- -b 80
+ -b 60
 ```
 
 For the mask the radius is slightly reduced to constrain it around the 60S subunit:
 
 ```
 pytom_create_mask.py \
- -b 80 \
+ -b 60 \
  -o templates/mask_60S.mrc \
  --voxel-size 13.79 \
  --radius 10 \
@@ -186,10 +180,18 @@ pytom_match_template.py \
  -t templates/60S_ctf.mrc \
  -m templates/mask_60S.mrc \
  -v dataset/tomo200528_100.mrc \
- -d results_simple/ \
+ -d results_simple/ \ 
+ --particle-diameter 300 \
  -a dataset/tomo200528_100.rawtlt \
- --angular-search 7.00 \
- --voxel-size 13.79 \
+ --per-tilt-weighting \
+ --low-pass 40 \
+ --defocus dataset/tomo200528_100.defocus \
+ --amplitude 0.08 \
+ --spherical 2.7 \
+ --voltage 200 \
+ --tomogram-ctf-model phase-flip \
+ --dose-accumulation dataset/tomo200528_100_dose.txt \
+ --phase-randomization \
  -g 0
 ```
 
