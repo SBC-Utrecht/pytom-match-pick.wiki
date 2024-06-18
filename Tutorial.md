@@ -49,19 +49,13 @@ Let's generate a template for the template matching run:
 
 ```
 pytom_create_template.py \
- -i templates/emd_2938.mrc \
- -o templates/80S_ctf.mrc \
+ -i templates/emd_2938.map \
+ -o templates/80S.mrc \
  --input-voxel 1.1 \
  --output-voxel 13.79 \
  --center \
- --ctf-correction \
- -z 3 \
- -a 0.08 \
- -v 200 \
- --Cs 2.7 \
- --flip-phase \
  --invert \
- -b 80
+ -b 60
 ```
 
 The `--ctf-correction` option convolutes the template with a single 3D-CTF with the specified defocus to roughly match the appearance of the particles in the tomograms. Even though each tilt-series will have different defocus values, for full ribosomes this is usually sufficient. The `--flip-phase` option takes the `absolute()` of the CTF before applying it. This is because the tomograms have been CTF-corrected which is done through phase-flipping. Since the `absolute()` operation makes all the values positive and our input map is white, we get back a white template. However, the tomograms of the dataset have black contrast (veryify by opening a tomogram), so finally the `--invert` flag needs to be set to make the template black.
@@ -70,7 +64,7 @@ Secondly, we need a mask with the same box size as the template and a radius tha
 
 ```
 pytom_create_mask.py \
- -b 80 \
+ -b 60 \
  -o templates/mask.mrc \
  --voxel-size 13.79 \
  --radius 12 \
@@ -91,14 +85,18 @@ The template matching for the 80S ribosome can be started as follows:
 
 ```
 pytom_match_template.py \
- -t templates/80S_ctf.mrc \
+ -t templates/80S.mrc \
  -m templates/mask.mrc \
  -v dataset/tomo200528_100.mrc \
  -d results_80S/ \
  -a dataset/tomo200528_100.rawtlt \
- --angular-search 7.00 \
+ --particle-diameter 300 \
  --voxel-size 13.79 \
  --low-pass 40 \
+ --defocus 3 \
+ --amplitude 0.08 \
+ --spherical 2.7 \
+ --voltage 200 \
  -g 0
 ```
 
